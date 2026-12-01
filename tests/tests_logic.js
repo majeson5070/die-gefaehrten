@@ -246,10 +246,10 @@ chk("Bruchtal erreicht: gewonnen", g.over === "won" && g.ev.some(l => l.indexOf(
 /* ---- V14: Gegenstände / Händler ---- */
 chk("ENEMIES: 3 neue Gegner", api.ENEMIES.weide.name === "Alte Weide" && api.ENEMIES.barrow.hp === 75 && api.ENEMIES.hexe.dmg === 20);
 chk("ITEM_DEFS: Preise", api.ITEM_DEFS.potion.price === 12 && api.ITEM_DEFS.meal.price === 18);
-chk("QUESTS: 11 mit Titel, Gold, Belohnung", api.QUESTS.length === 11 && api.QUESTS[0].gold === 30 && api.QUESTS[2].items.potion === 2 && !!api.QUESTS[2].title);
+chk("QUESTS: 13 mit Titel, Gold, Belohnung", api.QUESTS.length === 13 && api.QUESTS[0].gold === 30 && api.QUESTS[2].items.potion === 2 && !!api.QUESTS[2].title);
 g = api.createGame(rngQ([]));
 chk("Start: 12 Münzen, Inventar leer", g.gold === 12 && g.inv.potion === 0 && g.inv.meal === 0);
-chk("Start: 11 Quests offen", g.quests.length === 11 && g.quests.every(q => !q.done && q.cool === 0));
+chk("Start: 13 Quests offen", g.quests.length === 13 && g.quests.every(q => !q.done && q.cool === 0));
 chk("Kaufen weit weg: false", api.buyItem(g, "potion") === false);
 g.frodo.x = 65 * T; g.frodo.y = 34 * T;
 chk("Kaufen ohne Gold: false", api.buyItem(g, "meal") === false);
@@ -600,6 +600,41 @@ g.battle.hp = 1;
 g.heroes[0].hp = 2000; g.heroes[0].max = 2000;
 api.battleRound(g, "flee");
 chk("V23 Flucht: Schattenwurm laesst entkommen (Standard-Flucht)", g.quests[10].cool === 14 && g.invuln === 4);
+
+/* ---- V24: Auenland (Smials, Bauernhoefe, Wolfs-Hoehle, Auerwald) ---- */
+chk("V24 Gegner: Rudelfuehrer 60/11", api.ENEMIES.wolfsrudel.hp === 60 && api.ENEMIES.wolfsrudel.dmg === 11 && api.ENEMIES.wolfsrudel.name === "Rudelführer");
+chk("V24 Gegner: Wildschwein 45/9", api.ENEMIES.eber.hp === 45 && api.ENEMIES.eber.dmg === 9 && api.ENEMIES.eber.name === "Wildschwein");
+chk("V24 Quests: 13 mit Titel, Gold, Belohnung", api.QUESTS.length === 13 && api.QUESTS[11].id === "wolfsbau" && api.QUESTS[11].kind === "wolfsrudel" && api.QUESTS[11].gold === 35 && api.QUESTS[11].items.potion === 1 && api.QUESTS[12].id === "auerwald" && api.QUESTS[12].kind === "eber" && api.QUESTS[12].gold === 40 && api.QUESTS[12].items.meal === 1 && !!api.QUESTS[11].title && !!api.QUESTS[12].title);
+chk("V24 Orte: Hoehle=Huegel, Auerwald=Wald, Smials+Hoefe=Haus", api.biomeAt(40, 10) === "hills" && api.biomeAt(27, 19) === "forest" && api.biomeAt(13, 46) === "house" && api.biomeAt(33, 34) === "house" && api.biomeAt(16, 57) === "house" && api.biomeAt(44, 30) === "house" && api.biomeAt(10, 52) === "house" && api.solidAt(13, 46) === true && api.solidAt(44, 30) === true);
+g = api.createGame(rngQ([]));
+g.invuln = 9999;
+g.frodo.x = 42 * T; g.frodo.y = 12 * T;
+api.tickWorld(g, 1);
+chk("V24 Trigger: 90 px weg = kein Kampf", g.battle === null);
+g.frodo.x = 40.5 * T; g.frodo.y = 10.5 * T;
+api.tickWorld(g, 1);
+chk("V24 Trigger: Rudelfuehrer-Kampf in der Hoehle startet", g.battle !== null && g.battle.kind === "wolfsrudel" && g.battle.hp === 60);
+g.heroes[0].hp = 2000; g.heroes[0].max = 2000;
+g.battle.hp = 1;
+api.battleRound(g, "attack");
+chk("V24 Sieg am Wolfsbau: 35 Gold + Salbe", g.battle === null && g.gold === 12 + 35 && g.inv.potion === 1 && g.quests[11].done === true);
+g = api.createGame(rngQ([]));
+g.invuln = 9999;
+g.frodo.x = 27.5 * T; g.frodo.y = 19.5 * T;
+api.tickWorld(g, 1);
+chk("V24 Trigger: Wildschwein-Kampf im Auenwald startet", g.battle !== null && g.battle.kind === "eber" && g.battle.hp === 45);
+g.heroes[0].hp = 2000; g.heroes[0].max = 2000;
+g.battle.hp = 1;
+api.battleRound(g, "attack");
+chk("V24 Sieg im Auerwald: 40 Gold + Fruehstueck", g.battle === null && g.gold === 12 + 40 && g.inv.meal === 1 && g.quests[12].done === true);
+g = api.createGame(rngQ([]));
+g.invuln = 9999;
+g.frodo.x = 40.5 * T; g.frodo.y = 10.5 * T;
+api.tickWorld(g, 1);
+g.battle.hp = 1;
+g.heroes[0].hp = 2000; g.heroes[0].max = 2000;
+api.battleRound(g, "flee");
+chk("V24 Flucht: Rudelfuehrer haelt fest (schwere Flucht)", g.battle !== null && g.quests[11].cool === 0 && g.quests[11].done !== true);
 
 console.log(pass + "/" + total + " Checks, " + fails.length + " FAIL");
 if (fails.length){ console.error("FAILS: " + fails.join(" | ")); process.exit(1); }

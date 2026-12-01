@@ -1,5 +1,8 @@
 # Changelog
 
+## V24 · Auenland (01.12.2026)
+Das Auenland ist gemütlicher: drei Hobbit-Hügel mit runden Türen, Kamin und Rauch, zwei Bauernhöfe mit Strohdach, Kamin und Feldern. Zwei neue Abenteuer: der Rudelführer in der Höhle im Norden und das Wildschwein im Auenwald. Insgesamt 13 Abenteuer. Nachts leuchten warme Lichter an allen neuen Häusern.
+
 ## V23 · Feldzug III (01.12.2026)
 Drei neue Abenteuer in den leeren Regionen: der Steinwächter im Nordgebirge, der Tiefenwächter am Langwasser-See, der Schattenwurm im Düsterwald. Insgesamt 11 Abenteuer. Zusätzlich: Glühwürmchen in Sommernächten, pulsierende Abenteuer-Punkte auf der Minimap. Technik: Bildausschnitt wird nur noch gezeichnet, was die Kamera sieht, und die Auflösung passt sich der Geschwindigkeit an.
 
