@@ -1,5 +1,8 @@
 # Changelog
 
+## V23 · Feldzug III (01.12.2026)
+Drei neue Abenteuer in den leeren Regionen: der Steinwächter im Nordgebirge, der Tiefenwächter am Langwasser-See, der Schattenwurm im Düsterwald. Insgesamt 11 Abenteuer. Zusätzlich: Glühwürmchen in Sommernächten, pulsierende Abenteuer-Punkte auf der Minimap. Technik: Bildausschnitt wird nur noch gezeichnet, was die Kamera sieht, und die Auflösung passt sich der Geschwindigkeit an.
+
 ## V22 · Klare Sicht (01.12.2026)
 Alle Emojis in der Bedienung sind jetzt einheitliche gezeichnete Icons im selben Stil. Die Minimap ist heller und hat eine klare Umrandung, der Spieler-Punkt ist weiß mit dunklem Rand. Wiesen und Wälder haben eine feinere Vielfalt, die Ferne verschwimmt stärker im Dunst. Helden, Weggefährten, Reiter und Wölfe sind deutlich größer und werfen größere Schatten.
 

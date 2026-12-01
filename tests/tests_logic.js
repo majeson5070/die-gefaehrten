@@ -246,10 +246,10 @@ chk("Bruchtal erreicht: gewonnen", g.over === "won" && g.ev.some(l => l.indexOf(
 /* ---- V14: Gegenstände / Händler ---- */
 chk("ENEMIES: 3 neue Gegner", api.ENEMIES.weide.name === "Alte Weide" && api.ENEMIES.barrow.hp === 75 && api.ENEMIES.hexe.dmg === 20);
 chk("ITEM_DEFS: Preise", api.ITEM_DEFS.potion.price === 12 && api.ITEM_DEFS.meal.price === 18);
-chk("QUESTS: 8 mit Titel, Gold, Belohnung", api.QUESTS.length === 8 && api.QUESTS[0].gold === 30 && api.QUESTS[2].items.potion === 2 && !!api.QUESTS[2].title);
+chk("QUESTS: 11 mit Titel, Gold, Belohnung", api.QUESTS.length === 11 && api.QUESTS[0].gold === 30 && api.QUESTS[2].items.potion === 2 && !!api.QUESTS[2].title);
 g = api.createGame(rngQ([]));
 chk("Start: 12 Münzen, Inventar leer", g.gold === 12 && g.inv.potion === 0 && g.inv.meal === 0);
-chk("Start: 8 Quests offen", g.quests.length === 8 && g.quests.every(q => !q.done && q.cool === 0));
+chk("Start: 11 Quests offen", g.quests.length === 11 && g.quests.every(q => !q.done && q.cool === 0));
 chk("Kaufen weit weg: false", api.buyItem(g, "potion") === false);
 g.frodo.x = 65 * T; g.frodo.y = 34 * T;
 chk("Kaufen ohne Gold: false", api.buyItem(g, "meal") === false);
@@ -543,6 +543,63 @@ g.frodo.x = 105 * T; g.frodo.y = 43 * T; g.keys.r = true;
 api.tickWorld(g, 1);
 chk("V21 Tempo auf neuer Strasse: 104 px/s", near(g.frodo.x, 105 * T + 104));
 chk("V21 Karte: altes Gebiet bleibt begehbar", api.solidAt(42, 96) === false && api.solidAt(141, 8) === false && api.solidAt(118, 56) === false);
+
+
+/* ---- V23: Feldzug III (Nordgebirge, Langwasser-See, Duesterwald) ---- */
+chk("V23 Gegner: Steinwaechter 150/18", api.ENEMIES.steinwaechter.hp === 150 && api.ENEMIES.steinwaechter.dmg === 18);
+chk("V23 Gegner: Tiefenwaechter 125/16", api.ENEMIES.tiefenw.hp === 125 && api.ENEMIES.tiefenw.dmg === 16);
+chk("V23 Gegner: Schattenwurm 105/14", api.ENEMIES.schattenwurm.hp === 105 && api.ENEMIES.schattenwurm.dmg === 14);
+chk("V23 Quests: 3 neue mit Titel + Gold", api.QUESTS[8].id === "gebirge" && api.QUESTS[8].gold === 80 && !!api.QUESTS[8].title &&
+  api.QUESTS[9].id === "langwasser" && api.QUESTS[9].gold === 75 && api.QUESTS[10].id === "duesterwald" && api.QUESTS[10].gold === 70);
+chk("V23 Orte: Gebirge=Huegel, See-Ufer frei, Duesterwald=Wald", api.biomeAt(163, 13) === "hills" &&
+  api.biomeAt(147, 92) !== "water" && api.solidAt(147, 92) === false && api.biomeAt(124, 71) === "forest");
+g = api.createGame(rngQ([]));
+g.invuln = 9999;
+g.frodo.x = 160 * T; g.frodo.y = 10 * T;
+api.tickWorld(g, 1);
+chk("V23 Trigger: 136 px weg = kein Kampf", g.battle === null);
+g.frodo.x = 162.5 * T; g.frodo.y = 12.5 * T;
+api.tickWorld(g, 1);
+chk("V23 Trigger: Steinwaechter-Kampf startet", g.battle !== null && g.battle.kind === "steinwaechter");
+chk("V23 Kampf: Art und HP stimmen", g.battle.kind === "steinwaechter" && g.battle.hp === 150 && api.ENEMIES.steinwaechter.name === "Steinwächter");
+g.heroes[0].hp = 2000; g.heroes[0].max = 2000;
+g.battle.hp = 1;
+for (let rr = 0; rr < 3 && g.battle; rr++) api.battleRound(g, "attack");
+chk("V23 Sieg gegen Steinwaechter: 80 Gold + Elixier + Salbe", g.battle === null && g.gold === 12 + 80 && g.inv.elixir === 1 && g.inv.potion === 1 && g.quests[8].done === true);
+g = api.createGame(rngQ([]));
+g.invuln = 9999;
+g.frodo.x = 146.5 * T; g.frodo.y = 91.5 * T;
+api.tickWorld(g, 1);
+chk("V23 Trigger: Tiefenwaechter am See", g.battle !== null && g.battle.kind === "tiefenw");
+g.heroes[0].hp = 2000; g.heroes[0].max = 2000;
+g.battle.hp = 1;
+api.battleRound(g, "attack");
+chk("V23 Sieg am See: 75 Gold + Fruehstueck", g.battle === null && g.gold === 12 + 75 && g.inv.meal === 1 && g.quests[9].done === true);
+g = api.createGame(rngQ([0.2]));
+g.invuln = 9999;
+g.frodo.x = 124.5 * T; g.frodo.y = 70.5 * T;
+api.tickWorld(g, 1);
+chk("V23 Trigger: Schattenwurm im Duesterwald", g.battle !== null && g.battle.kind === "schattenwurm");
+g.heroes[0].hp = 2000; g.heroes[0].max = 2000;
+g.battle.hp = 1;
+api.battleRound(g, "attack");
+chk("V23 Sieg im Duesterwald: 70 Gold + Elixier", g.battle === null && g.gold === 12 + 70 && g.inv.elixir === 1 && g.quests[10].done === true);
+g = api.createGame(rngQ([]));
+g.invuln = 9999;
+g.frodo.x = 162.5 * T; g.frodo.y = 12.5 * T;
+api.tickWorld(g, 1);
+g.battle.hp = 1;
+g.heroes[0].hp = 2000; g.heroes[0].max = 2000;
+api.battleRound(g, "flee");
+chk("V23 Flucht: Steinwaechter haelt fest (schwere Flucht)", g.battle !== null && g.quests[8].cool === 0 && g.quests[8].done !== true);
+g = api.createGame(rngQ([]));
+g.invuln = 9999;
+g.frodo.x = 124.5 * T; g.frodo.y = 70.5 * T;
+api.tickWorld(g, 1);
+g.battle.hp = 1;
+g.heroes[0].hp = 2000; g.heroes[0].max = 2000;
+api.battleRound(g, "flee");
+chk("V23 Flucht: Schattenwurm laesst entkommen (Standard-Flucht)", g.quests[10].cool === 14 && g.invuln === 4);
 
 console.log(pass + "/" + total + " Checks, " + fails.length + " FAIL");
 if (fails.length){ console.error("FAILS: " + fails.join(" | ")); process.exit(1); }

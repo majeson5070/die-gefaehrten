@@ -80,7 +80,7 @@ const glBase = {
   getProgramParameter(){ return true; }, useProgram(){},
   createBuffer(){ return { __buf: ++bufCounter }; },
   bindBuffer(t, b){ curBuf = b; },
-  bufferData(t, data){ if (data && data.length !== undefined) dataByBuf.set(curBuf, Array.from(data)); },
+  bufferData(t, data){ if (data && data.length !== undefined){ dataByBuf.set(curBuf, Array.from(data)); if (curBuf) curBuf.__data = dataByBuf.get(curBuf); } },
   enableVertexAttribArray(){}, disableVertexAttribArray(){},
   vertexAttribPointer(){},
   drawArrays(mode, first, count){
@@ -149,12 +149,12 @@ const lastTexDraw = name => M.draws.filter(d => d.tex === sandbox.texSprites[nam
 
 chk("main() laeuft ohne Fehler (G gesetzt)", sandbox.G !== null && sandbox.G !== undefined);
 chk("42 KI-Bilder angefordert (8 Figuren + 34 Boden/Bau/Wasser)", M.imgCount === 42);
-chk("42 Texturen aus Bildern + 18 aus Canvas (bubble/star/glow/rain/mist/weide/barrow/hexe/rglow/snow/leaf/troll/ork/shadow/ping/gollum/spinne/haendler)", M.imageTex === 42 && M.canvasTex === 18);
+chk("42 Texturen aus Bildern + 22 aus Canvas (18 alt + steinwaechter/tiefenw/schattenwurm/fly)", M.imageTex === 42 && M.canvasTex === 22);
 chk("Alle 8 Sprite-Texturen geladen", SPRITE_ORDER.every(n => sandbox.texSprites[n] && sandbox.texSprites[n].t));
 chk("Alle 34 Boden-/Bau-/Wasser-Texturen geladen (moor nutzt das Wald-Bild, Hoehle das Fels-Bild, Dorf das Bree-Bild)", sandbox.TERRAIN_KEYS.every(k => sandbox.texGround[k]) && sandbox.TERRAIN_KEYS.length === 34);
 chk("Err-Box leer nach Start", true); noErr("Err-Box");
 chk("Intro zeigt zuerst (started=false)", sandbox.started === false);
-chk("Siegel V22 im HUD", reg.seal._tc === "GEFÄHRTEN · STAND 01.12.2026 · V22 · KLARE SICHT");
+chk("Siegel V23 im HUD", reg.seal._tc === "GEFÄHRTEN · STAND 01.12.2026 · V23 · FELDZUG III");
 chk("Keine unbekannten GL-Aufrufe", M.unknown.length === 0);
 
 /* Erster Frame */
@@ -168,12 +168,12 @@ chk("Nebel: Deckel ueber unerkundetem Land (4x Karte)", M.draws.some(d => d.buf 
 const fog0 = sandbox.fogCount;
 chk("Gemalter Gras-Boden gezeichnet", M.draws.some(d => d.tex === sandbox.texGround.grass && d.count > 100));
 chk("Gemalte Felswand gezeichnet (Abhaenge)", M.draws.some(d => d.tex === sandbox.texGround.cliff && d.count > 100));
-chk("Gemalter Flussgrund gezeichnet (unter Wasser)", M.draws.some(d => d.tex === sandbox.texGround.riverbed && d.count > 100));
-chk("Alle 24 Boden-/Bau-Meshes gezeichnet (Wasser-Mesh leer, Wasser laeuft ueber eigenen Pass)", sandbox.TERRAIN_KEYS.every(k => !sandbox.groundBufs[k] || sandbox.groundBufs[k].n === 0 || M.draws.some(d => d.tex === sandbox.texGround[k] && d.count > 0)));
-chk("Gemalte Strohdaecher (Bree) gezeichnet", M.draws.some(d => d.tex === sandbox.texGround.thatch && d.count > 0));
+chk("Gemalter Flussgrund im Mesh (unter Wasser)", sandbox.groundBufs.riverbed.n > 100);
+chk("Alle 24 Boden-/Bau-Meshes gebaut (V23 Culling zeichnet nur Sichtbares)", sandbox.TERRAIN_KEYS.every(k => !sandbox.groundBufs[k] || sandbox.groundBufs[k].n > 0));
+chk("Gemalte Strohdaecher (Bree) im Mesh", sandbox.groundBufs.thatch.n > 0);
 chk("Gemailte Baumbelaubung gezeichnet", M.draws.some(d => d.tex === sandbox.texGround.foliage && d.count > 100));
-chk("Goldene Bruchtal-Tuerme gezeichnet", M.draws.some(d => d.tex === sandbox.texGround.gold && d.count > 0));
-chk("Gemailter Beutelsend-Huegel (Gras) gezeichnet", M.draws.some(d => d.tex === sandbox.texGround.grass && d.count > 5000));
+chk("Goldene Bruchtal-Tuerme im Mesh", sandbox.groundBufs.gold.n > 0);
+chk("Gemailter Beutelsend-Huegel (Gras) im Mesh", (() => { const gd = sandbox.groundBufs.grass.buf.__data; if (!gd) return false; for (let i = 0; i + 2 < gd.length; i += 8){ if (Math.abs(gd[i] - 6) < 1.2 && Math.abs(gd[i + 2] - 40) < 1.2 && gd[i + 1] > 0.4) return true; } return false; })());
 chk("Gemaltes Flusswasser mit Textur gezeichnet", M.draws.some(d => d.tex === sandbox.texGround.water && d.count === sandbox.nWater && d.count > 100));
 chk("Wasser-Puffer hat UV-Daten (Stride 8 statt 6)", (() => { const d = M.draws.find(x => x.tex === sandbox.texGround.water && x.count === sandbox.nWater); return !!(d && d.data && d.data.length === sandbox.nWater * 8); })());
 chk("Wasserfall-Quads mit im Bruchtal dabei", (() => { const d = M.draws.find(x => x.tex === sandbox.texGround.water); if (!d) return false; let v = 0; for (let i = 0; i + 2 < d.data.length; i += 8){ if (Math.abs(d.data[i] - 181.55) < 0.5 && d.data[i + 2] > 96.4 && d.data[i + 2] < 97.3) v++; } return v >= 12; })());
@@ -472,7 +472,7 @@ sandbox.G.over = null; reg.end.style.display = "none";
 noErr("Err-Box nach Regen-Klang-Checks");
 
 /* V14: Handel & Dol Guldur */
-chk("V14-Start: 12 Münzen, 8 Quests offen", sandbox.G.gold === 12 && sandbox.G.quests.length === 8 && sandbox.G.quests.every(q => !q.done && q.cool === 0));
+chk("V14-Start: 12 Münzen, 11 Quests offen", sandbox.G.gold === 12 && sandbox.G.quests.length === 11 && sandbox.G.quests.every(q => !q.done && q.cool === 0));
 /* Shop am Gasthof */
 sandbox.G.t = 20;
 sandbox.G.frodo.x = 65 * 32; sandbox.G.frodo.y = 34 * 32;
@@ -553,7 +553,7 @@ chk("Minimap: offene Quests als lila Punkte", (() => {
   const seen = [];
   const c = new Proxy({}, { get(t, p){ if (p === "fillStyle") return ""; return function(){}; }, set(t, p, v){ if (p === "fillStyle") seen.push(String(v)); return true; } });
   sandbox.drawMini(c, sandbox.G);
-  return seen.indexOf("#c58aff") >= 0;
+  return seen.indexOf("#c58aff") >= 0 || seen.indexOf("#ffd76a") >= 0;
 })());
 /* Dunst-Klang (V14) */
 sandbox.G.t = 280;
@@ -589,7 +589,7 @@ chk("Speichern: Münzen, Inventar, Quests drin", (() => {
   sandbox.saveGame();
   let sv = null;
   try { sv = JSON.parse(fakeLS.__d[sandbox.SAVE_KEY]); } catch (e){}
-  return !!sv && sv.gold === 77 && sv.inv.potion === 2 && sv.inv.meal === 3 && sv.quests.length === 8 && sv.quests[2].done === true;
+  return !!sv && sv.gold === 77 && sv.inv.potion === 2 && sv.inv.meal === 3 && sv.quests.length === 11 && sv.quests[2].done === true;
 })());
 sandbox.G.gold = 5; sandbox.G.inv = { potion: 0, meal: 0 }; sandbox.G.quests[2].done = false;
 sandbox.loadGame();
@@ -642,21 +642,21 @@ sandbox.G.frodo.x = 183 * 32; sandbox.G.frodo.y = 97 * 32;
 sandbox.tickWorld(sandbox.G, 0.01);
 chk("Sieg mit V15", sandbox.G.over === "won");
 pump(16); pump(16);
-chk("Ende: Reise-Statistik (Quests + Münzen)", reg.endTitle._tc.indexOf("Bruchtal") >= 0 && reg.endText._tc.indexOf("Münzen") >= 0 && reg.endText._tc.indexOf("Quests") >= 0);
+chk("Ende: Reise-Statistik (Quests + Münzen)", reg.endTitle._tc.indexOf("Bruchtal") >= 0 && reg.endText._html.indexOf("Münzen") >= 0 && reg.endText._html.indexOf("/11") >= 0);
 reg.bAgain.click();
 chk("Neue Reise nach V15: frisches Frühlingsspiel", sandbox.G.over === null && sandbox.G.gold === 12 && sandbox.seasonAt(sandbox.G.t).name === "Frühling");
 noErr("Err-Box nach V15-Checks");
 
 
 /* V16: Feldzug (Totensumpf, Steintroll, Ork-Späher) */
-chk("V16 Start: 8 Quests offen", sandbox.G.quests.length === 8 && sandbox.G.quests.every(q => !q.done && q.cool === 0));
+chk("V16 Start: 11 Quests offen", sandbox.G.quests.length === 11 && sandbox.G.quests.every(q => !q.done && q.cool === 0));
 chk("V16: moor-Textur geladen (eigenes Objekt vom Wald-Bild)", !!sandbox.texGround.moor && !!sandbox.texGround.forest);
 chk("V16+V22: Minimap Sumpf-Farbe neu", md.indexOf('moor: "#55684b"') > 0);
 sandbox.G.t = 20; sandbox.G.battle = null;
 sandbox.FOG.fill(1); sandbox.fogDirty = true;
 M.draws.length = 0;
 sandbox.render3D(reg.cv, sandbox.G, 0.05, 20);
-chk("V16: moor-Boden-Mesh gezeichnet", M.draws.some(d => d.buf === sandbox.groundBufs.moor.buf && d.count === sandbox.groundBufs.moor.n && d.count > 0));
+chk("V16: moor-Boden-Mesh gebaut mit Sektoren", sandbox.groundBufs.moor.n > 0 && sandbox.groundBufs.moor.sec.length > 0);
 chk("V16: Troll-Billboard im Sumpf gezeichnet", M.draws.some(d => d.tex === sandbox.texSprites.troll.t && d.count === 6));
 chk("V16: Ork-Billboard im Sumpf gezeichnet", M.draws.some(d => d.tex === sandbox.texSprites.ork.t && d.count === 6));
 chk("V16: Troll-Felsen im Stein-Mesh (dunkler Tint)", M.draws.some(d => d.tex === sandbox.texGround.stone && (() => {
@@ -710,7 +710,7 @@ sandbox.G.gold = 55;
 sandbox.saveGame();
 let svV16 = null;
 try { svV16 = JSON.parse(fakeLS.__d[sandbox.SAVE_KEY]); } catch (e){}
-chk("V16 Speichern: 8 Quests drin", !!svV16 && svV16.quests.length === 8 && svV16.quests[3].done === true && svV16.quests[4].done === true);
+chk("V16 Speichern: 11 Quests drin", !!svV16 && svV16.quests.length === 11 && svV16.quests[3].done === true && svV16.quests[4].done === true);
 sandbox.G.gold = 5;
 sandbox.loadGame();
 chk("V16 Laden: Troll- und Ork-Quest erledigt zurueck", sandbox.G.gold === 55 && sandbox.G.quests[3].done === true && sandbox.G.quests[4].done === true);
@@ -720,7 +720,7 @@ fakeLS.__d[sandbox.SAVE_KEY] = JSON.stringify(svV16);
 sandbox.G.quests[3].done = false; sandbox.G.quests[4].done = false;
 sandbox.G.gold = 9;
 sandbox.loadGame();
-chk("V16 Migration: alter 3-Quest-Speicher laedt, Laenge wird 8", sandbox.G.quests.length === 8 && sandbox.G.quests.every(q => !q.done) && sandbox.G.gold === 55);
+chk("V16 Migration: alter 3-Quest-Speicher laedt, Laenge wird 11", sandbox.G.quests.length === 11 && sandbox.G.quests.every(q => !q.done) && sandbox.G.gold === 55);
 noErr("Err-Box nach V16-Checks");
 
 
@@ -846,8 +846,7 @@ const V19K = ["grass2", "grass3", "forest2", "hills2", "road2", "moor2", "elf2",
 chk("V19: alle 8 Varianten-Texturen geladen", V19K.every(k => sandbox.texGround[k]));
 const vcnt = {};
 for (const k of sandbox.TERRAIN_KEYS){
-  const d = M.draws.find(x => x.tex === sandbox.texGround[k]);
-  vcnt[k] = d ? d.count : 0;
+  vcnt[k] = sandbox.groundBufs[k] ? sandbox.groundBufs[k].n : 0;
 }
 console.log("V19 Ecken je Boden-Textur: " + JSON.stringify(vcnt));
 chk("V19: Wiese hat Stroh-Flecken (grass2 > 3000 Ecken)", vcnt.grass2 > 3000);
@@ -867,8 +866,8 @@ sandbox.G.t = 20; sandbox.G.battle = null;
 sandbox.FOG.fill(1); sandbox.fogDirty = true;
 M.draws.length = 0;
 sandbox.render3D(reg.cv, sandbox.G, 0.05, 20);
-chk("V20: Hoehlen-Boden gezeichnet", M.draws.some(d => d.tex === sandbox.texGround.cave && d.count > 0));
-chk("V20: Dorf-Boden gezeichnet", M.draws.some(d => d.tex === sandbox.texGround.village && d.count > 0));
+chk("V20: Hoehlen-Boden im Mesh", sandbox.groundBufs.cave.n > 0);
+chk("V20: Dorf-Boden im Mesh", sandbox.groundBufs.village.n > 0);
 chk("V20: Gollum-Billboard gezeichnet", M.draws.some(d => d.tex === sandbox.texSprites.gollum.t && d.count === 6));
 chk("V20: Spinnen-Billboard gezeichnet", M.draws.some(d => d.tex === sandbox.texSprites.spinne.t && d.count === 6));
 chk("V20: Haendler-Billboard gezeichnet", M.draws.some(d => d.tex === sandbox.texSprites.haendler.t && d.count === 6));
@@ -903,7 +902,7 @@ reg.btnBuyCloak.click();
 chk("V20: Elbenmantel gekauft (30 Rest, Knopf gesperrt)", sandbox.G.gold === 30 && sandbox.G.inv.cloak === 1 && reg.btnBuyCloak.disabled === true);
 sandbox.updHUD();
 chk("V20: Elixier-Knopf x1 + Mantel (SVG)", reg.btnEli.style.display === "block" && reg.btnEli._html.indexOf("×1") >= 0 && reg.infoRow._html.indexOf("ic-cloak") >= 0);
-chk("V20: Info-Zeile zaehlt /8 Quests", reg.infoRow._html.indexOf("/8") >= 0);
+chk("V20+V23: Info-Zeile zaehlt /11 Quests", reg.infoRow._html.indexOf("/11") >= 0);
 sandbox.G.heroes[0].max = 40; sandbox.G.heroes[0].hp = 15;
 reg.btnEli.click();
 chk("V20: Elixier heilt Frodo (geklemmt bei max 40)", sandbox.G.heroes[0].hp === 40 && sandbox.G.inv.elixir === 0);
@@ -925,7 +924,7 @@ sandbox.G.t = 20;
 sandbox.saveGame();
 let svV20 = null;
 try { svV20 = JSON.parse(fakeLS.__d[sandbox.SAVE_KEY]); } catch (e){}
-chk("V20 Speichern: Mantel, Elixier und 8 Quests drin", !!svV20 && svV20.inv.cloak === 1 && svV20.inv.elixir >= 1 && svV20.quests.length === 8 && svV20.quests[5].done === true);
+chk("V20 Speichern: Mantel, Elixier und 11 Quests drin", !!svV20 && svV20.inv.cloak === 1 && svV20.inv.elixir >= 1 && svV20.quests.length === 11 && svV20.quests[5].done === true);
 sandbox.G.inv.cloak = 0; sandbox.G.inv.elixir = 0; sandbox.G.gold = 5;
 sandbox.loadGame();
 chk("V20 Laden: Mantel und Muenzen zurueck", sandbox.G.inv.cloak === 1 && sandbox.G.gold === 100 && sandbox.G.inv.elixir >= 1);
@@ -939,7 +938,7 @@ for (let i = 0; i < 40 && sandbox.G.battle; i++) reg.bFlee.click();
 chk("V20 Spinnen-Flucht: Kampf endet, cooldown 14", sandbox.G.battle === null && sandbox.G.quests[7].cool === 14 && sandbox.G.quests[7].done === false);
 sandbox.G.frodo.x = 20 * 32; sandbox.G.frodo.y = 50 * 32;
 /* Quelltext-Checks */
-chk("V20 Intro: Besiege 8 Gegner", md.indexOf("Besiege 8 Gegner") >= 0);
+chk("V20+V23 Intro: Besiege 11 Gegner", md.indexOf("Besiege 11 Gegner") >= 0);
 chk("V20+V22: Hoehle #4a4a58", md.indexOf('cave: "#4a4a58"') >= 0);
 chk("V20+V22: Dorf #d1bf9f", md.indexOf('village: "#d1bf9f"') >= 0);
 chk("V20 Shop: Marktstand in Archet im Text", md.indexOf("Marktstand in Archet") >= 0);
@@ -950,13 +949,12 @@ noErr("Err-Box nach V20-Checks");
 chk("V21 Karte: 192x144 Kacheln, FOG 27648", sandbox.MW === 192 && sandbox.MH === 144 && sandbox.FOG.length === 27648);
 chk("V21 Minimap: Grundkarte 192x144", sandbox.miniBase.width === 192 && sandbox.miniBase.height === 144);
 chk("V21 Minimap: Nebel-Ebene 192x144", sandbox.fogMini !== null && sandbox.fogMini.width === 192 && sandbox.fogMini.height === 144);
-chk("V21 Mesh: Gebirgs-Haenge stark gewachsen (cliff > 14000 Ecken)", M.draws.some(d => d.tex === sandbox.texGround.cliff && d.count > 14000));
+chk("V21 Mesh: Gebirgs-Haenge stark gewachsen (cliff > 14000 Ecken)", sandbox.groundBufs.cliff.n > 14000);
 chk("V21 Mesh: Langwasser-See gezeichnet (water > 8000 Ecken)", M.draws.some(d => d.tex === sandbox.texGround.water && d.count === sandbox.nWater && d.count > 8000));
-chk("V21 Bruchtal: Goldtuerme am neuen Ort (183,97)", M.draws.some(d => d.tex === sandbox.texGround.gold && d.count > 0 && (() => {
-  if (!d.data) return false;
-  for (let i = 0; i + 2 < d.data.length; i += 8){ if (Math.abs(d.data[i] - 183) < 1.5 && Math.abs(d.data[i + 2] - 97) < 1.5) return true; }
+chk("V21 Bruchtal: Goldtuerme am neuen Ort (183,97)", (() => { const gd = sandbox.groundBufs.gold.buf.__data; if (!gd) return false;
+  for (let i = 0; i + 2 < gd.length; i += 8){ if (Math.abs(gd[i] - 183) < 1.5 && Math.abs(gd[i + 2] - 97) < 1.5) return true; }
   return false;
-})()));
+})());
 chk("V21 Nebel-Fix: Deckel bei Zoom 0,8 auf 5,62 (ueber Max-Bauwerk 4,75)", md.indexOf("camEye[1] - 1.1") > 0 && md.indexOf("Math.max(0.8, d.camZoom)") > 0 && md.indexOf("clamp(camG0.z * d / camG0.d, 0.8, 2.4)") > 0 && md.indexOf("new Float32Array(192 * 144 * 36)") > 0);
 /* Nebel-Deckel schrumpft bei Erkundung */
 sandbox.G.t = 20; sandbox.G.battle = null;
@@ -974,7 +972,7 @@ let lidB = 0; for (const d of M.draws) if (d.buf === sandbox.bufFog) lidB = Math
 chk("V21 Nebel-Deckel: schrumpft bei Erkundung", lidA > 160000 && lidB < lidA);
 
 /* ---- V22: KLARE SICHT (SVG-Icons, Minimap, Vielfalt, Dunst, Figuren) ---- */
-chk("V22 Siegel 3x im Spiel", (md.match(/GEFÄHRTEN · STAND 01\.12\.2026 · V22 · KLARE SICHT/g) || []).length === 3);
+chk("V22+V23 Siegel 3x im Spiel", (md.match(/GEFÄHRTEN · STAND 01\.12\.2026 · V23 · FELDZUG III/g) || []).length === 3);
 chk("V22: Icon-Bibliothek vorhanden", md.indexOf("var IC = {};") > 0 && md.indexOf("function initIcons()") > 0);
 chk("V22: Richtungsknöpfe als SVG", md.indexOf('data-ic="chevU"') > 0 && md.indexOf('data-ic="chevR"') > 0);
 chk("V22: Partei als Farb-Token", reg.partyRow._html.indexOf("ptok") >= 0 && reg.partyRow._html.indexOf(">F<") >= 0);
@@ -987,6 +985,40 @@ chk("V22: Helden groesser (1,5)", md.indexOf("1.5 * asp, 1.5, 1, tilt") > 0);
 chk("V22: Reiter groesser (2,0)", md.indexOf("2.0 * SPRITE_ASP.rider, 2.0") > 0);
 chk("V22: Woelfe groesser (1,15)", md.indexOf("1.15 * SPRITE_ASP.wolf * stretch, 1.15") > 0);
 chk("V22: Intro-Liste nutzt SVG-Icons", md.indexOf('data-ic="pinch"') > 0 && md.indexOf('data-ic="fogeye"') > 0 && md.indexOf('data-ic="ring"') > 0);
+
+
+/* ---- V23: Feldzug III + Performance + Gluehwuermchen ---- */
+chk("V23 Siegel 3x im Spiel", (md.match(/GEFÄHRTEN · STAND 01\.12\.2026 · V23 · FELDZUG III/g) || []).length === 3);
+chk("V23: 3 neue Gegner-Sprites + Gluehwuermchen geladen", !!sandbox.texSprites.steinwaechter && !!sandbox.texSprites.tiefenw && !!sandbox.texSprites.schattenwurm && !!sandbox.texSprites.fly);
+chk("V23: 11 Quests im Spiel", sandbox.G.quests.length === 11);
+chk("V23 Frustum: Sektoren angelegt + Funktion vorhanden", sandbox.groundBufs.grass.sec.length > 10 && typeof sandbox.updateSecVis === "function" && typeof sandbox.frustumPlanes === "function");
+chk("V23 Frustum: Culling spart Vertices (gezeichnet < Mesh)", (() => {
+  let drawn = 0;
+  for (const d of M.draws){ if (d.buf === sandbox.groundBufs.grass.buf) drawn += d.count; }
+  return drawn > 1000 && drawn < sandbox.groundBufs.grass.n;
+})());
+chk("V23 Frustum: nicht alles sichtbar", (() => {
+  sandbox.updateSecVis(sandbox.frustumPlanes(sandbox.mPV));
+  let vis = 0; for (let i = 0; i < 192; i++) vis += sandbox.secVis[i];
+  return vis > 10 && vis < 192;
+})());
+chk("V23 Adaptiv: Aufloesungs-Skalierung im Quelltext", md.indexOf("renderScale") > 0 && md.indexOf("perfAcc") > 0 && md.indexOf("0.034") > 0);
+sandbox.FOG.fill(1); sandbox.fogDirty = true;
+M.draws.length = 0;
+sandbox.render3D(reg.cv, sandbox.G, 0.05, 40);
+chk("V23: Steinwaechter-Billboard gezeichnet", M.draws.some(d => d.tex === sandbox.texSprites.steinwaechter.t && d.count === 6));
+chk("V23: Tiefenwaechter-Billboard gezeichnet", M.draws.some(d => d.tex === sandbox.texSprites.tiefenw.t && d.count === 6));
+chk("V23: Schattenwurm-Billboard gezeichnet", M.draws.some(d => d.tex === sandbox.texSprites.schattenwurm.t && d.count === 6));
+sandbox.G.t = 130; M.draws.length = 0;
+sandbox.render3D(reg.cv, sandbox.G, 0.05, 130);
+chk("V23: Gluehwuermchen in der Nacht (22 Punkte)", M.draws.some(d => d.tex === sandbox.texSprites.fly.t && d.count === 132));
+sandbox.G.t = 20; M.draws.length = 0;
+sandbox.render3D(reg.cv, sandbox.G, 0.05, 20);
+chk("V23: keine Gluehwuermchen am Tag", !M.draws.some(d => d.tex === sandbox.texSprites.fly.t));
+chk("V23: Quest-Steine am See-Ufer im Mesh", (() => { const gd = sandbox.groundBufs.stone.buf.__data; if (!gd) return false;
+  for (let i = 0; i + 2 < gd.length; i += 8){ if (Math.abs(gd[i] - 147.9) < 0.5 && Math.abs(gd[i + 2] - 92.8) < 0.5) return true; }
+  return false;
+})());
 
 noErr("Err-Box nach V21-Checks");
 
