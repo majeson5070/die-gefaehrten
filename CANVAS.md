@@ -32,7 +32,7 @@ type: "text/html"
   #partyRow{ margin-top:6px; font-size:15px; letter-spacing:2px; }
   #infoRow{ margin-top:4px; font-size:12px; font-weight:700; opacity:0.85; }
   #hudTR{ top:10px; right:10px; padding:8px; z-index:20; text-align:center; }
-  #mini{ display:block; border-radius:10px; }
+  #mini{ display:block; border-radius:10px; border:1px solid rgba(255,255,255,0.28); box-sizing:border-box; }
   #dayLbl{ margin-top:5px; font-size:13px; font-weight:800; }
   #wxLbl{ margin-top:2px; font-size:12px; font-weight:700; opacity:0.92; min-height:15px; }
   #szLbl{ margin-top:2px; font-size:12px; font-weight:700; opacity:0.92; min-height:15px; }
@@ -43,6 +43,9 @@ type: "text/html"
     font-size:22px; font-weight:900; border:1px solid rgba(255,255,255,0.10); cursor:pointer; }
   .dbtn:active, .dbtn.on{ background:rgba(255,202,77,0.85); color:#241a05; }
   .sp{ visibility:hidden; }
+  .ic{ width:1.05em; height:1.05em; vertical-align:-0.15em; display:inline-block; }
+  .ptok{ display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:999px; font-size:11px; font-weight:900; color:#141824; margin-right:3px; box-shadow:0 2px 6px rgba(0,0,0,0.45); }
+  .dbtn .ic{ width:1.2em; height:1.2em; }
   #btnRest{ position:absolute; bottom:14px; right:14px; z-index:20; display:none;
     padding:12px 18px; border:none; border-radius:14px; font-family:inherit; font-weight:900; font-size:15px;
     background:linear-gradient(180deg,#ffca4d,#f0a818); color:#241a05; box-shadow:0 0 18px rgba(255,202,77,0.5); cursor:pointer; }
@@ -66,8 +69,8 @@ type: "text/html"
     background:linear-gradient(180deg,#ffca4d,#f0a818); color:#241a05; cursor:pointer; white-space:nowrap; }
   #btnShopX{ display:block; width:100%; margin-top:12px; padding:12px; border:none; border-radius:14px;
     font-family:inherit; font-weight:900; font-size:15px; background:rgba(255,255,255,0.10); color:#e8ecf6; cursor:pointer; }
-  #hint{ position:absolute; bottom:16px; left:50%; transform:translateX(-50%); z-index:20; font-size:13px; font-weight:700;
-    background:rgba(15,19,32,0.78); border:1px solid rgba(255,255,255,0.10); padding:8px 16px; border-radius:999px;
+  #hint{ position:absolute; bottom:16px; left:50%; transform:translateX(-50%); z-index:20; font-size:14.5px; font-weight:700;
+    background:rgba(15,19,32,0.85); border:1px solid rgba(255,255,255,0.16); padding:8px 16px; border-radius:999px;
     max-width:70%; text-align:center; transition:opacity 0.4s; }
   #seal{ position:absolute; bottom:2px; right:10px; z-index:15; font-size:10px; letter-spacing:0.08em;
     color:rgba(232,236,246,0.5); }
@@ -111,33 +114,33 @@ type: "text/html"
 <canvas id="cv"></canvas>
 <div id="err"></div>
 <div id="hudTL" class="panel">
-  <div id="hpRow">❤️ <div class="barTrack"><div id="hpFill" style="width:100%"></div></div></div>
-  <div id="partyRow">🧝</div>
-  <div id="infoRow">⭐ Andúril 0/3 · Weggefährten 1/5</div>
+  <div id="hpRow"><i data-ic="heart"></i> <div class="barTrack"><div id="hpFill" style="width:100%"></div></div></div>
+  <div id="partyRow"></div>
+  <div id="infoRow"><i data-ic="star"></i> Andúril 0/3 · Weggefährten 1/5</div>
 </div>
 <div id="hudTR" class="panel">
   <canvas id="mini" width="192" height="144"></canvas>
-  <div id="dayLbl">☀️ Tag</div>
+  <div id="dayLbl"><i data-ic="sun"></i> Tag</div>
   <div id="wxLbl"></div>
   <div id="szLbl"></div>
-  <button id="bSnd">🔊</button>
+  <button id="bSnd" aria-label="Ton an oder aus"><i data-ic="spk"></i></button>
 </div>
 <div id="dpad">
-  <button class="dbtn sp"></button><button class="dbtn" data-k="u">▲</button><button class="dbtn sp"></button>
-  <button class="dbtn" data-k="l">◀</button><button class="dbtn sp"></button><button class="dbtn" data-k="r">▶</button>
-  <button class="dbtn sp"></button><button class="dbtn" data-k="d">▼</button><button class="dbtn sp"></button>
+  <button class="dbtn sp"></button><button class="dbtn" data-k="u" aria-label="Nach oben"><i data-ic="chevU"></i></button><button class="dbtn sp"></button>
+  <button class="dbtn" data-k="l" aria-label="Nach links"><i data-ic="chevL"></i></button><button class="dbtn sp"></button><button class="dbtn" data-k="r" aria-label="Nach rechts"><i data-ic="chevR"></i></button>
+  <button class="dbtn sp"></button><button class="dbtn" data-k="d" aria-label="Nach unten"><i data-ic="chevD"></i></button><button class="dbtn sp"></button>
 </div>
-<button id="btnRest">🛏 Rasten</button>
-<button id="btnShop">🛒 Händler</button>
-<button id="btnPot">🧪 ×0</button>
-<button id="btnMeal">🥪 ×0</button>
-<button id="btnEli">⚗️ ×0</button>
+<button id="btnRest"><i data-ic="bed"></i> Rasten</button>
+<button id="btnShop"><i data-ic="bag"></i> Händler</button>
+<button id="btnPot"><i data-ic="flask"></i> ×0</button>
+<button id="btnMeal"><i data-ic="meal"></i> ×0</button>
+<button id="btnEli"><i data-ic="vial"></i> ×0</button>
 <div id="hint">Sammle deine Weggefährten ein und reise nach Osten nach Bruchtal</div>
-<div id="seal">GEFÄHRTEN · STAND 01.12.2026 · V21 · WEITE WELT</div>
+<div id="seal">GEFÄHRTEN · STAND 01.12.2026 · V22 · KLARE SICHT</div>
 <div id="dialog">
   <div id="dlgName"></div>
   <div id="dlgTxt"></div>
-  <button class="start" id="dlgJoin" style="margin-top:0;">🤝 Aufnehmen</button>
+  <button class="start" id="dlgJoin" style="margin-top:0;"><i data-ic="userplus"></i> Aufnehmen</button>
 </div>
 <div id="battle">
   <div id="bCard">
@@ -146,19 +149,19 @@ type: "text/html"
     <div id="bHeroes"></div>
     <div id="bLog"></div>
     <div id="bBtns">
-      <button id="bAtk">⚔ Angreifen</button>
-      <button id="bFlee">🏃 Fliehen</button>
+      <button id="bAtk"><i data-ic="swords"></i> Angreifen</button>
+      <button id="bFlee"><i data-ic="run"></i> Fliehen</button>
     </div>
   </div>
 </div>
 <div id="shop">
   <div id="shopCard">
-    <div id="shopTitle">🛒 Gasthof „Zum tanzenden Pony"</div>
+    <div id="shopTitle"><i data-ic="bag"></i> Gasthof „Zum tanzenden Pony"</div>
     <div id="shopGold"></div>
-    <div class="shopRow"><span>🧪 Athelas-Salbe · 12 🪙<br>Heilt den verletztesten Weggefährten um 40.</span><button id="btnBuyPot">Kaufen</button></div>
-    <div class="shopRow"><span>🥪 Zweites Frühstück · 18 🪙<br>Heilt alle lebenden Weggefährten um 20.</span><button id="btnBuyMeal">Kaufen</button></div>
-    <div class="shopRow"><span>⚗️ Athelas-Elixier · 30 🪙<br>Heilt den verletztesten Weggefährten um 80.</span><button id="btnBuyEli">Kaufen</button></div>
-    <div class="shopRow"><span>🧥 Elbenmantel · 40 🪙<br>Reiter entdecken dich erst viel später. Nur einmal kaufbar.</span><button id="btnBuyCloak">Kaufen</button></div>
+    <div class="shopRow"><span><i data-ic="flask"></i> Athelas-Salbe · 12 <i data-ic="coin"></i><br>Heilt den verletztesten Weggefährten um 40.</span><button id="btnBuyPot">Kaufen</button></div>
+    <div class="shopRow"><span><i data-ic="meal"></i> Zweites Frühstück · 18 <i data-ic="coin"></i><br>Heilt alle lebenden Weggefährten um 20.</span><button id="btnBuyMeal">Kaufen</button></div>
+    <div class="shopRow"><span><i data-ic="vial"></i> Athelas-Elixier · 30 <i data-ic="coin"></i><br>Heilt den verletztesten Weggefährten um 80.</span><button id="btnBuyEli">Kaufen</button></div>
+    <div class="shopRow"><span><i data-ic="cloak"></i> Elbenmantel · 40 <i data-ic="coin"></i><br>Reiter entdecken dich erst viel später. Nur einmal kaufbar.</span><button id="btnBuyCloak">Kaufen</button></div>
     <button id="btnShopX">Schließen</button>
   </div>
 </div>
@@ -168,32 +171,32 @@ type: "text/html"
     <h2>Rollenspiel · inspiriert von „The Lord of the Rings, Vol. I" (1990, Interplay)</h2>
     <p><b>Deine Reise:</b> Du bist Frodo - allein, mit dem Ring. Überquere das Auenland, den Alten Wald, die Grabhügel und den Fluss bis nach Bruchtal. Unterwegs schließen sich dir die Weggefährten an.</p>
     <ul>
-      <li>🎮 <b>Steuerkreuz</b> (unten links) oder Pfeiltasten/WASD zum Laufen</li>
-      <li>🤝 <b>Rufe Charaktere mit !-Zeichen</b> in deine Gruppe auf</li>
-      <li>🤏 <b>Zwei Finger auf das Bild:</b> Zoomen und Drehen der Kamera</li>
-      <li>🌫 <b>Nebel des Krieges:</b> Nur was du erkundest, ist sichtbar. Nachts siehst du weniger weit.</li>
-      <li>💾 <b>Deine Reise wird automatisch gespeichert.</b> Später einfach mit dem Knopf unten weiterreisen.</li>
-      <li>🌦 <b>Wetter:</b> Regen und Dunst ziehen ab und zu auf und wieder ab</li>
-      <li>👆 <b>Tippen zum Gehen:</b> Tippe kurz auf den Boden, dann läuft Frodo dorthin. Mit zwei Fingern drehst und zoomst du die Kamera</li>
-      <li>🛒 <b>Händler:</b> Im Gasthof in Bree und am Marktstand in Archet kaufst du Salben, Mahlzeiten, Elixiere und den Elbenmantel (Reiter entdecken dich dann später)</li>
-      <li>🏆 <b>Nebenquests:</b> Besiege 8 Gegner: die Alte Weide, den Barrow-Wächter, den Hexenkönig auf Dol Guldur, den Steintroll und den Ork-Späher im Totensumpf, Gollum in der Höhle am Wetterberg, die Ork-Plünderer vor Archet und die Riesenspinne im Dunkelgrund. Es gibt Gold und heilende Sachen.</li>
-      <li>🍂 <b>Jahreszeiten:</b> Alle 2 Tage wechselt die Jahreszeit. Im Herbst wirbeln Blätter, im Winter schneit es</li>
-      <li>👁 <b>Nachts jagen dich die Schwarzen Reiter!</b> Tagsüber sind sie langsamer - raste im Gasthof in Bree</li>
-      <li>⚔️ Bei Begegnungen: <b>Kämpfen</b> (alle Helden schlagen zu) oder <b>Fliehen</b> (nachts schwerer)</li>
-      <li>⭐ Finde die <b>3 Bruchstücke von Andúril</b> - mit Aragorn zerbrichst du damit jeden Reiter</li>
+      <li><i data-ic="pad"></i> <b>Steuerkreuz</b> (unten links) oder Pfeiltasten/WASD zum Laufen</li>
+      <li><i data-ic="userplus"></i> <b>Rufe Charaktere mit !-Zeichen</b> in deine Gruppe auf</li>
+      <li><i data-ic="pinch"></i> <b>Zwei Finger auf das Bild:</b> Zoomen und Drehen der Kamera</li>
+      <li><i data-ic="fogeye"></i> <b>Nebel des Krieges:</b> Nur was du erkundest, ist sichtbar. Nachts siehst du weniger weit.</li>
+      <li><i data-ic="save"></i> <b>Deine Reise wird automatisch gespeichert.</b> Später einfach mit dem Knopf unten weiterreisen.</li>
+      <li><i data-ic="cloud"></i> <b>Wetter:</b> Regen und Dunst ziehen ab und zu auf und wieder ab</li>
+      <li><i data-ic="tap"></i> <b>Tippen zum Gehen:</b> Tippe kurz auf den Boden, dann läuft Frodo dorthin. Mit zwei Fingern drehst und zoomst du die Kamera</li>
+      <li><i data-ic="bag"></i> <b>Händler:</b> Im Gasthof in Bree und am Marktstand in Archet kaufst du Salben, Mahlzeiten, Elixiere und den Elbenmantel (Reiter entdecken dich dann später)</li>
+      <li><i data-ic="trophy"></i> <b>Nebenquests:</b> Besiege 8 Gegner: die Alte Weide, den Barrow-Wächter, den Hexenkönig auf Dol Guldur, den Steintroll und den Ork-Späher im Totensumpf, Gollum in der Höhle am Wetterberg, die Ork-Plünderer vor Archet und die Riesenspinne im Dunkelgrund. Es gibt Gold und heilende Sachen.</li>
+      <li><i data-ic="leaf"></i> <b>Jahreszeiten:</b> Alle 2 Tage wechselt die Jahreszeit. Im Herbst wirbeln Blätter, im Winter schneit es</li>
+      <li><i data-ic="eye"></i> <b>Nachts jagen dich die Schwarzen Reiter!</b> Tagsüber sind sie langsamer - raste im Gasthof in Bree</li>
+      <li><i data-ic="swords"></i> Bei Begegnungen: <b>Kämpfen</b> (alle Helden schlagen zu) oder <b>Fliehen</b> (nachts schwerer)</li>
+      <li><i data-ic="star"></i> Finde die <b>3 Bruchstücke von Andúril</b> - mit Aragorn zerbrichst du damit jeden Reiter</li>
     </ul>
     <p style="font-size:13px; opacity:0.75;">Ziel: Bruchtal im Osten erreichen, ehe Frodo fällt.</p>
-    <button class="start" id="bStart">💍 Neue Reise beginnen</button>
-    <button class="start" id="bCont" style="display:none; margin-top:8px;">💾 Gespeicherte Reise fortsetzen</button>
-    <div class="verline">GEFÄHRTEN · STAND 01.12.2026 · V21 · WEITE WELT · inoffizielle Fan-Hommage an The Lord of the Rings, Vol. I (1990)</div>
+    <button class="start" id="bStart"><i data-ic="ring"></i> Neue Reise beginnen</button>
+    <button class="start" id="bCont" style="display:none; margin-top:8px;"><i data-ic="save"></i> Gespeicherte Reise fortsetzen</button>
+    <div class="verline">GEFÄHRTEN · STAND 01.12.2026 · V22 · KLARE SICHT · inoffizielle Fan-Hommage an The Lord of the Rings, Vol. I (1990)</div>
   </div>
 </div>
 <div class="overlay" id="end" style="display:none;">
   <div class="card" style="text-align:center;">
     <h1 id="endTitle" style="font-size:26px;"></h1>
     <p id="endText"></p>
-    <button class="start" id="bAgain">↺ Neue Reise</button>
-    <div class="verline">GEFÄHRTEN · STAND 01.12.2026 · V21 · WEITE WELT</div>
+    <button class="start" id="bAgain"><i data-ic="redo"></i> Neue Reise</button>
+    <div class="verline">GEFÄHRTEN · STAND 01.12.2026 · V22 · KLARE SICHT</div>
   </div>
 </div>
 <script>
@@ -578,6 +581,50 @@ function useItem(g, id){
 }
 /* LOGIC-END */
 
+var IC = {};
+function mkS(n, p){ IC[n] = '<svg class="ic ic-' + n + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>'; }
+function mkF(n, p){ IC[n] = '<svg class="ic ic-' + n + '" viewBox="0 0 24 24">' + p + '</svg>'; }
+mkF('heart', '<path fill="#ff5d6e" d="M12 21C7 16.6 3 12.9 3 9.2 3 6.9 4.9 5 7.2 5c1.8 0 3.4 1 4.8 2.7C13.4 6 15 5 16.8 5 19.1 5 21 6.9 21 9.2c0 3.7-4 7.4-9 11.8z"/>');
+mkF('star', '<path fill="#ffd76a" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3 1.1-6.5L2.6 9.4l6.5-.9z"/>');
+mkF('coin', '<circle cx="12" cy="12" r="8.4" fill="#ffd76a"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="#a97a12" stroke-width="1.7"/><path d="M12 8.8v6.4M9.9 10.3h4.2" stroke="#a97a12" stroke-width="1.7" stroke-linecap="round" fill="none"/>');
+mkS('users', '<circle cx="9" cy="8" r="3.4"/><path d="M3.6 19.4c.5-3.2 2.7-5 5.4-5s4.9 1.8 5.4 5"/><circle cx="16.5" cy="9" r="2.6"/><path d="M16.2 14.2c2.3.2 3.9 1.7 4.2 4"/>');
+mkS('trophy', '<path d="M7 4h10v4.5a5 5 0 0 1-10 0z"/><path d="M7 5.5H4.2a3 3 0 0 0 3.2 3.2M17 5.5h2.8a3 3 0 0 1-3.2 3.2"/><path d="M12 14v2.5M8.5 20.5h7M9.5 20.5l.7-4h3.6l.7 4"/>');
+mkS('cloak', '<path d="M12 3c-3.4 0-5.5 2.6-5.5 6L5 20h14l-1.5-11c0-3.4-2.1-6-5.5-6z"/><path d="M12 3v17" opacity="0.4"/>');
+mkS('flask', '<path d="M10 3h4M11 3v5.2L5.8 17.6A2.4 2.4 0 0 0 8 21h8a2.4 2.4 0 0 0 2.2-3.4L13 8.2V3"/><path d="M8.2 14.5h7.6" opacity="0.5"/>');
+mkS('meal', '<path d="M7 3v8a2.4 2.4 0 0 0 4.8 0V3M9.4 11v10"/><path d="M16.5 3c-1.4 0-2.3 1.5-2.3 4s.9 4 2.3 4 2.3-1.5 2.3-4-.9-4-2.3-4zM16.5 11v10"/>');
+mkS('vial', '<path d="M9.5 3h5M10.5 3v6L6.8 18.5A2.6 2.6 0 0 0 9.2 21h5.6a2.6 2.6 0 0 0 2.4-2.5L13.5 9V3"/>');
+mkS('bag', '<path d="M5 8h14l-1.2 12a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/>');
+mkS('bed', '<path d="M3 18v-8M3 14h18v4M3 10.5h7a3 3 0 0 1 3 3.5M21 18v-4"/><circle cx="7" cy="11.8" r="1.6"/>');
+mkS('sun', '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/>');
+mkS('moon', '<path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/>');
+mkS('dusk', '<path d="M4 16.5a5 5 0 0 1 10 0"/><path d="M2 20h20M6 8l1.5-1.5M12 5.5V3M18 8l-1.5-1.5"/>');
+mkS('rain', '<path d="M6.5 15a5.5 5.5 0 1 1 1-10.9A6.5 6.5 0 0 1 20 8.5 4 4 0 0 1 18.5 15z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/>');
+mkS('mist', '<path d="M4 9.5h13M7 13.5h13M5 17.5h11"/>');
+mkS('flower', '<circle cx="12" cy="9" r="2.1"/><path d="M9.9 9c-1.8-1.8.4-4 2.1-2.1 1.7-1.9 3.9.3 2.1 2.1 1.8 1.8-.4 4-2.1 2.1-1.7 1.9-3.9-.3-2.1-2.1z"/><path d="M12 11.1V15M12 15c-2.6 0-4.2 1.5-4.2 3.4M12 15c2.6 0 4.2 1.5 4.2 3.4"/>');
+mkS('leaf', '<path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15z"/><path d="M5 19C9 14 12 12 16 9.5"/>');
+mkS('snow', '<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/>');
+mkS('spk', '<path d="M4 9.5v5h3.5L13 19V5L7.5 9.5z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>');
+mkS('spkoff', '<path d="M4 9.5v5h3.5L13 19V5L7.5 9.5z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/>');
+mkS('swords', '<path d="M5 5l9 9M19 5l-9 9"/><path d="M14 14l2.8 2.8M10 14l-2.8 2.8"/><path d="M16.8 16.8L19 19M16.8 16.8L14.6 19M7.2 16.8L5 19M7.2 16.8l2.2 2.2"/>');
+mkS('run', '<path d="M6 5l6 7-6 7M13 5l6 7-6 7"/>');
+mkS('ring', '<circle cx="12" cy="14" r="6.8"/><path d="M9 4.5h6l-1.2 3.6h-3.6z"/>');
+mkS('userplus', '<circle cx="9" cy="8" r="3.4"/><path d="M3.6 19.4c.5-3.2 2.7-5 5.4-5s4.9 1.8 5.4 5"/><path d="M18.5 9.5v6M15.5 12.5h6"/>');
+mkS('chevU', '<path d="M6.5 14.5L12 9l5.5 5.5"/>');
+mkS('chevD', '<path d="M6.5 9.5L12 15l5.5-5.5"/>');
+mkS('chevL', '<path d="M14.5 6.5L9 12l5.5 5.5"/>');
+mkS('chevR', '<path d="M9.5 6.5L15 12l-5.5 5.5"/>');
+mkS('pad', '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>');
+mkS('pinch', '<path d="M4 10V4h6M20 14v6h-6"/><path d="M4.5 4.5L10 10M19.5 19.5L14 14"/><circle cx="12" cy="12" r="2.2"/>');
+mkS('fogeye', '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>');
+mkS('save', '<path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3M8 14h8v7"/>');
+mkS('cloud', '<path d="M7 18a4.5 4.5 0 1 1 .8-8.9A5.5 5.5 0 0 1 18.3 11 3.7 3.7 0 0 1 17.5 18z"/>');
+mkS('tap', '<path d="M12 3.5a2.5 2.5 0 0 1 2.5 2.5v6.5l2.8.7a3 3 0 0 1 2.2 2.9V18a3 3 0 0 1-3 3h-6.2a4 4 0 0 1-3.4-1.9l-3-4.8a1.7 1.7 0 0 1 2.6-2.1l1.5 1.5V6A2.5 2.5 0 0 1 12 3.5z"/><path d="M7.2 2.8L8.6 4.2M16.8 2.8l-1.4 1.4M12 1.5v1.8"/>');
+mkS('redo', '<path d="M20.5 4.5v6h-6"/><path d="M20.2 10.5A8 8 0 1 0 12 20"/>');
+IC.eye = IC.fogeye;
+var PTOK = { frodo:["F","#9ad0ff"], sam:["S","#ffb36b"], merry:["M","#8fd6a0"], pippin:["P","#ffd76a"], aragorn:["A","#ff9d9d"], gandalf:["G","#d0d8f0"] };
+var SEASON_ICON = ["flower","sun","leaf","snow"];
+function initIcons(){ var q = document.querySelectorAll("[data-ic]"), i, nm; for (i = 0; i < q.length; i++){ nm = q[i].getAttribute("data-ic"); if (IC[nm]) q[i].innerHTML = IC[nm]; } }
+
 /* ===================== Grafik (WebGL 3D im Civ-Stil) ===================== */
 var gl = null;
 var pWater = null, pBill = null, pGround = null, pFog = null;
@@ -791,7 +838,7 @@ function buildWorldMesh(){
     const b = biomeAt(tx, ty), h = TILE_H[b] || 0;
     const col = C3[b] || C3.grass;
     const pn = vn2(tx, ty, 7), pn2 = vn2(tx + 43, ty + 17, 3.5);
-    const vv = 0.9 + 0.07 * ((tx * 7 + ty * 13) % 3) + 0.06 * pn2;
+    const vv = 0.86 + 0.09 * ((tx * 7 + ty * 13) % 3) + 0.10 * pn2;
     const warm = (pn - 0.5) * 0.35;
     const colJ = [Math.min(1, col[0] * (vv + warm)), col[1] * (vv - warm * 0.35), col[2] * (vv - warm * 0.8)];
     /* Gemalter Boden je Gelände, unter Wasser der Flussgrund */
@@ -799,7 +846,7 @@ function buildWorldMesh(){
     let gk = b === "water" ? "riverbed" : b;
     const TV = TERRAIN_VAR[b];
     if (TV){
-      const vk = 0.5 * vn2(tx + TV.ox, ty + TV.oy, 6) + 0.5 * vn2(tx + TV.ox * 0.41 + 17, ty + TV.oy * 0.37 + 11, 2.5);
+      const vk = 0.34 * vn2(tx + TV.ox, ty + TV.oy, 6) + 0.27 * vn2(tx + TV.ox * 0.41 + 17, ty + TV.oy * 0.37 + 11, 2.5) + 0.39 * vn2(tx + TV.ox * 1.7 + 5, ty + TV.oy * 1.3 + 29, 0.85);
       if (vk > TV.hi) gk = TV.texHi;
       else if (TV.lo !== undefined && vk < TV.lo) gk = TV.texLo;
     }
@@ -1477,7 +1524,7 @@ function render3D(cv, g, dt, nowSec){
     gl.uniformMatrix4fv(pGround.u.uPV, false, mPV);
     gl.uniform3f(pGround.u.uEye, camEye[0], camEye[1], camEye[2]);
     gl.uniform3f(pGround.u.uFogCol, fr, fg, fb);
-    gl.uniform1f(pGround.u.uFogD, 0.011 + nf * 0.006);
+    gl.uniform1f(pGround.u.uFogD, 0.016 + nf * 0.009);
     gl.uniform3f(pGround.u.uAmb, amb[0], amb[1], amb[2]);
     gl.uniform1i(pGround.u.uTex, 0);
     for (const k of TERRAIN_KEYS){
@@ -1510,7 +1557,7 @@ function render3D(cv, g, dt, nowSec){
     gl.uniformMatrix4fv(pWater.u.uPV, false, mPV);
     gl.uniform3f(pWater.u.uEye, camEye[0], camEye[1], camEye[2]);
     gl.uniform3f(pWater.u.uFogCol, fr, fg, fb);
-    gl.uniform1f(pWater.u.uFogD, 0.011 + nf * 0.006);
+    gl.uniform1f(pWater.u.uFogD, 0.016 + nf * 0.009);
     gl.uniform3f(pWater.u.uAmb, amb[0], amb[1], amb[2]);
     gl.uniform1f(pWater.u.uTime, nowSec);
     gl.enable(gl.BLEND);
@@ -1599,16 +1646,16 @@ function render3D(cv, g, dt, nowSec){
     const bob = moving ? Math.abs(Math.sin(ph)) * 0.07 : Math.sin(g.t * 2 + i) * 0.02;
     const tilt = moving ? Math.sin(ph) * 0.10 : 0;
     const sway = moving ? Math.sin(ph) * 0.05 : 0;
-    drawShadow(wx, wz, 1.0, 0.42);
-    drawThick(alive[i].id, [wx + camRight[0] * sway, tileHAt(wx, wz) + bob, wz + camRight[2] * sway], 1.25 * asp, 1.25, 1, tilt);
+    drawShadow(wx, wz, 1.2, 0.5);
+    drawThick(alive[i].id, [wx + camRight[0] * sway, tileHAt(wx, wz) + bob, wz + camRight[2] * sway], 1.5 * asp, 1.5, 1, tilt);
   }
   /* Rekruten + Ausrufezeichen */
   for (const r of RECRUITS){
     if (g.joined[r.id]) continue;
     if (!fogAt(r.x, r.y)) continue;
     const aspR = SPRITE_ASP[r.id] || 0.72;
-    drawShadow(r.x, r.y, 1.0, 0.4);
-    drawThick(r.id, [r.x, tileHAt(r.x, r.y) + Math.sin(g.t * 2 + r.x) * 0.02, r.y], 1.25 * aspR, 1.25, 1, 0);
+    drawShadow(r.x, r.y, 1.2, 0.48);
+    drawThick(r.id, [r.x, tileHAt(r.x, r.y) + Math.sin(g.t * 2 + r.x) * 0.02, r.y], 1.5 * aspR, 1.5, 1, 0);
     drawSpritePass("bubble", [r.x, tileHAt(r.x, r.y) + 1.5, r.y], 0.5, 0.62, 0.85 + 0.15 * Math.sin(g.t * 3), false);
   }
   /* Reiter + Wölfe */
@@ -1616,15 +1663,15 @@ function render3D(cv, g, dt, nowSec){
     if (r.stun > 0) continue;
     if (!fogAt(r.x / TILE, r.y / TILE)) continue;
     const phR = g.t * 11 + r.x * 0.03;
-    drawShadow(r.x / TILE, r.y / TILE, 1.5, 0.45);
-    drawThick("rider", [r.x / TILE, tileHAt(r.x / TILE, r.y / TILE) + Math.abs(Math.sin(phR)) * 0.10, r.y / TILE], 1.7 * SPRITE_ASP.rider, 1.7, 1, Math.sin(phR) * 0.06);
+    drawShadow(r.x / TILE, r.y / TILE, 1.8, 0.54);
+    drawThick("rider", [r.x / TILE, tileHAt(r.x / TILE, r.y / TILE) + Math.abs(Math.sin(phR)) * 0.10, r.y / TILE], 2.0 * SPRITE_ASP.rider, 2.0, 1, Math.sin(phR) * 0.06);
   }
   for (const wf of g.wolves){
     if (!fogAt(wf.x / TILE, wf.y / TILE)) continue;
     const phW = g.t * 13 + wf.x * 0.04;
     const stretch = 1 + 0.06 * Math.sin(phW);
-    drawShadow(wf.x / TILE, wf.y / TILE, 0.85, 0.42);
-    drawThick("wolf", [wf.x / TILE, tileHAt(wf.x / TILE, wf.y / TILE) + Math.abs(Math.sin(phW)) * 0.06, wf.y / TILE], 0.95 * SPRITE_ASP.wolf * stretch, 0.95, 1, Math.sin(phW) * 0.05);
+    drawShadow(wf.x / TILE, wf.y / TILE, 1.0, 0.5);
+    drawThick("wolf", [wf.x / TILE, tileHAt(wf.x / TILE, wf.y / TILE) + Math.abs(Math.sin(phW)) * 0.06, wf.y / TILE], 1.15 * SPRITE_ASP.wolf * stretch, 1.15, 1, Math.sin(phW) * 0.05);
   }
   /* Nebenquest-Gegner (V14) */
   for (let i = 0; i < QUESTS.length; i++){
@@ -1725,9 +1772,9 @@ var miniBase = null;
 function buildMiniBase(){
   const c = document.createElement("canvas"); c.width = 192; c.height = 144;
   const x = c.getContext("2d");
-  const COLS = { grass: "#5f9e4c", road: "#c9b088", water: "#3b6ea5", bridge: "#9a7a4e",
-    forest: "#2c5a26", hills: "#8d8a72", town: "#b0a48e", wall: "#6e6455", house: "#4a7a38",
-    elf: "#a8c48a", gate: "#9a7a4e", ruin: "#7a7568", moor: "#46543c", cave: "#3a3a44", village: "#c2b091" };
+  const COLS = { grass: "#6fb457", road: "#d9bf95", water: "#4a90d9", bridge: "#ad8a4e",
+    forest: "#3a7430", hills: "#a29d82", town: "#c3b79c", wall: "#7d7261", house: "#548c42",
+    elf: "#b6d29a", gate: "#ad8a5e", ruin: "#8a8577", moor: "#55684b", cave: "#4a4a58", village: "#d1bf9f" };
   for (let ty = 0; ty < 144; ty++) for (let tx = 0; tx < 192; tx++){
     x.fillStyle = COLS[biomeAt(tx, ty)] || "#5f9e4c";
     x.fillRect(tx, ty, 1, 1);
@@ -1742,7 +1789,7 @@ function buildFogMini(){
   for (let k = 0; k < 192 * 144; k++){
     const o = k * 4;
     if (FOG[k]){ img.data[o] = 0; img.data[o + 1] = 0; img.data[o + 2] = 0; img.data[o + 3] = 0; }
-    else { img.data[o] = 7; img.data[o + 1] = 10; img.data[o + 2] = 19; img.data[o + 3] = 247; }
+    else { img.data[o] = 21; img.data[o + 1] = 28; img.data[o + 2] = 46; img.data[o + 3] = 234; }
   }
   x.putImageData(img, 0, 0);
   fogMiniCount = fogCount;
@@ -1766,7 +1813,8 @@ function drawMini(ctx, g){
   for (let i = 0; i < QUESTS.length; i++){
     if (!g.quests[i].done && g.quests[i].cool <= 0 && fogAt(QUESTS[i].x, QUESTS[i].y)) dot(QUESTS[i].x, QUESTS[i].y, 2.5, "#c58aff");
   }
-  dot(g.frodo.x / TILE, g.frodo.y / TILE, 3.5, "#5fd2ff");
+  dot(g.frodo.x / TILE, g.frodo.y / TILE, 4.6, "rgba(10,14,26,0.85)");
+  dot(g.frodo.x / TILE, g.frodo.y / TILE, 3.2, "#ffffff");
 }
 
 /* ===================== Sound (V9, ohne Dateien) ===================== */
@@ -2119,7 +2167,7 @@ function initUI(cv){
   $("btnEli").addEventListener("click", function(){ useItem(G, "elixir"); updHUD(); });
   initCamGesture(cv);
   window.addEventListener("pointerdown", function(){ sndUnlock(); });
-  $("bSnd").addEventListener("click", function(){ SNDON = !SNDON; $("bSnd").textContent = SNDON ? "🔊" : "🔇"; });
+  $("bSnd").addEventListener("click", function(){ SNDON = !SNDON; $("bSnd").innerHTML = SNDON ? IC.spk : IC.spkoff; });
   $("bAtk").addEventListener("click", function(){ doBattle("attack"); });
   $("bFlee").addEventListener("click", function(){ doBattle("flee"); });
   function doBattle(action){
@@ -2176,27 +2224,27 @@ function showEnd(won){
   $("end").style.display = "flex";
 }
 function updShop(){
-  $("shopGold").textContent = "🪙 " + G.gold + " Münzen";
+  $("shopGold").textContent = G.gold + " Münzen";
   $("btnBuyPot").disabled = G.gold < ITEM_DEFS.potion.price;
   $("btnBuyMeal").disabled = G.gold < ITEM_DEFS.meal.price;
   $("btnBuyEli").disabled = G.gold < ITEM_DEFS.elixir.price;
   $("btnBuyCloak").disabled = G.gold < ITEM_DEFS.cloak.price || (G.inv.cloak || 0) > 0;
   const nearMerch = dist(G.frodo.x, G.frodo.y, MERCHANT.x * TILE, MERCHANT.y * TILE) < 80;
-  $("shopTitle").textContent = nearMerch ? "🛒 Marktstand in Archet" : "🛒 Gasthof „Zum tanzenden Pony“";
+  $("shopTitle").innerHTML = IC.bag + " " + (nearMerch ? "Marktstand in Archet" : "Gasthof „Zum tanzenden Pony“");
 }
 function updHUD(){
   const frodo = G.heroes[0];
   $("hpFill").style.width = clamp(frodo.hp / frodo.max * 100, 0, 100) + "%";
   const alive = G.heroes.filter(h => !h.dead);
-  $("partyRow").textContent = alive.map(h => HERO_DEFS[h.id].emoji).join("");
+  $("partyRow").innerHTML = alive.map(h => { const t = PTOK[h.id]; return t ? '<span class="ptok" style="background:' + t[1] + '">' + t[0] + "</span>" : ""; }).join("");
   const qdone = G.quests.filter(function(q){ return q.done; }).length;
-  $("infoRow").textContent = "⭐ Andúril " + G.frags + "/3 · Weggefährten " + alive.length + "/6 · 🏆 " + qdone + "/8 · 🪙 " + G.gold + (G.inv.cloak ? " · 🧥" : "");
+  $("infoRow").innerHTML = IC.star + " Andúril " + G.frags + "/3 · " + IC.users + " " + alive.length + "/6 · " + IC.trophy + " " + qdone + "/8 · " + IC.coin + " " + G.gold + (G.inv.cloak ? " · " + IC.cloak : "");
   const nf = nightF(G.t);
-  $("dayLbl").textContent = nf > 0.5 ? "🌙 Nacht" : nf > 0.1 ? "🌇 Abend" : "☀️ Tag";
+  $("dayLbl").innerHTML = nf > 0.5 ? IC.moon + " Nacht" : nf > 0.1 ? IC.dusk + " Abend" : IC.sun + " Tag";
   const wf = weatherAt(G.t);
-  $("wxLbl").textContent = wf.rain > 0.4 ? "🌧 Regen" : wf.mist > 0.4 ? "🌫 Dunst" : "";
+  $("wxLbl").innerHTML = wf.rain > 0.4 ? IC.rain + " Regen" : wf.mist > 0.4 ? IC.mist + " Dunst" : "";
   const se = seasonAt(G.t);
-  $("szLbl").textContent = se.emoji + " " + se.name;
+  $("szLbl").innerHTML = IC[SEASON_ICON[se.id]] + " " + se.name;
   const dlg = $("dialog");
   if (G.talkNpc && started && !G.over){
     const r = RECRUITS.find(function(z){ return z.id === G.talkNpc; });
@@ -2209,15 +2257,16 @@ function updHUD(){
   $("btnPot").style.display = G.inv.potion > 0 && !G.battle && !G.over ? "block" : "none";
   $("btnMeal").style.display = G.inv.meal > 0 && !G.battle && !G.over ? "block" : "none";
   $("btnEli").style.display = G.inv.elixir > 0 && !G.battle && !G.over ? "block" : "none";
-  $("btnPot").textContent = "🧪 Salbe ×" + G.inv.potion;
-  $("btnMeal").textContent = "🥪 Frühstück ×" + G.inv.meal;
-  $("btnEli").textContent = "⚗️ Elixier ×" + G.inv.elixir;
+  $("btnPot").innerHTML = IC.flask + " Salbe ×" + G.inv.potion;
+  $("btnMeal").innerHTML = IC.meal + " Frühstück ×" + G.inv.meal;
+  $("btnEli").innerHTML = IC.vial + " Elixier ×" + G.inv.elixir;
   if (shopOpen && ((!G.restAvail && !G.merchAvail) || G.battle || G.over)){ shopOpen = false; $("shop").style.display = "none"; }
   const hint = $("hint");
   if (G.ev.length){ evShown = G.ev[G.ev.length - 1]; G.ev = []; hint.style.opacity = "1"; }
   hint.textContent = evShown || "Sammle die Weggefährten ein (!-Zeichen) und reise nach Osten";
 }
 function main(){
+  initIcons();
   const cv = $("cv");
   const mini = $("mini"), mctx = mini.getContext("2d");
   /* WebGL-Probe über mehrere Kontext-Namen (iOS-Safari braucht manchmal den alten) */
