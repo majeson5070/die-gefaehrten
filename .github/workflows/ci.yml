@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Logik-Tests (205 Checks)
+        run: node tests/tests_logic.js
+      - name: Generalprobe (257 Checks)
+        run: node tests/tests_mock.js

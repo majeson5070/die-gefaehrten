@@ -1,0 +1,12 @@
+{
+  "name": "die-gefaehrten",
+  "version": "21.0.0",
+  "private": true,
+  "description": "Gefaehrten: Fan-Rollenspiel, Reise von Auenland nach Bruchtal. Eine HTML-Datei, offline spielbar.",
+  "scripts": {
+    "test": "node tests/tests_logic.js && node tests/tests_mock.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,64 @@
+# Changelog
+
+## V21 · Weite Welt (01.12.2026)
+Welt auf die doppelte Größe gewachsen (192 mal 144 Felder). Bruchtal liegt jetzt weit im Osten. Neue Landschaften: Nordgebirge, Düsterwald, Langwasser-See, Südmoor, Südhügel. Sieben Reiter patrouillieren die Welt. Nebel-Ansicht verbessert, man sieht jetzt bei Tag bis zum Horizont. Minimap im neuen Maßstab.
+
+## V20 · Feldzug II (01.12.2026)
+Drei neue Orte: die Höhle am Wetterberg mit Gollum, das Händler-Dorf Archet mit Marktstand, das Spinnen-Nest im Wald. Zwei neue Gegenstände: Athelas-Elixier und Elbenmantel (Reiter entdecken dich schlechter). Drei neue Nebenquests, damit 8 insgesamt.
+
+## V19 · Vielfalt (01.12.2026)
+Acht neue Boden-Varianten. Wälder, Wiesen, Straßen und Sümpfe sehen jetzt von Stelle zu Stelle verschieden aus, nicht mehr überall gleich.
+
+## V18 · Wildnis (30.11.2026)
+Mehr Wildnis in der Landschaft: Felsen, Baumstümpfe, Blumen, Schilf, Zufalls-Deko. Die Welt wirkt gewachsen statt kahl.
+
+## V17 · Touch und Tiefe (30.11.2026)
+Tippen zum Gehen: Ein Finger tippt, Frodo läuft hin. Zwei Finger steuern die Kamera. Schatten unter allen Figuren, Figuren mit mehr Tiefe. Blumen, Grasbüschel und Steine auf Wiesen.
+
+## V16 · Feldzug (30.11.2026)
+Neues Gebiet Totensumpf mit Steintroll und Ork-Späher. Zwei neue Nebenquests, damit 5 insgesamt.
+
+## V15 · Jahreszeiten (30.11.2026)
+Vier Jahreszeiten mit Blüten, Hitze, Blättern und Schnee. Quest-Zähler, Gegner-Lebenspunkte im Kampf, Reise-Statistik am Ende.
+
+## V14 · Handel und Dol Guldur (30.11.2026)
+Gasthof-Laden mit Salbe und Zweitem Frühstück. Drei Nebenquests (Weide, Grabhügel, Festung Dol Guldur), Gegner können fliehen, Belohnungen.
+
+## V13 · Regen-Klang (30.11.2026)
+Regen-Geräusch als Dauerklang aus dem Code erzeugt, passt zum Wetter.
+
+## V12 · Wetter (30.11.2026)
+Regen und Dunst als wetternde Luft. Tageszeiten mit dunkler Nacht.
+
+## V11 · Reise-Speicher (30.11.2026)
+Automatisches Speichern der Reise. iOS-sicher. Wieder-Einstieg an derselben Stelle.
+
+## V10 · Nebel des Krieges (30.11.2026)
+Nebel-Schicht: Nur was die Gruppe gesehen hat, bleibt sichtbar.
+
+## V9 · Klangkulisse (30.11.2026)
+Sound komplett im Code erzeugt (WebAudio), keine Audiodateien.
+
+## V8 · Kamera-Geste (30.11.2026)
+Zwei-Finger-Geste: Zoomen und Drehen um Frodo.
+
+## V7 · Gemalnes Wasser (30.11.2026)
+Gemalte Wasser-Optik mit Flusslauf und Brücken.
+
+## V6 · Bemalte Welt (30.11.2026)
+Neun weitere Bau-Texturen: Fachwerk, Putz, Stroh, Stein, Holz und mehr.
+
+## V5 · Gemalte Landschaft (30.11.2026)
+13 handgemalte, kachelbare Boden-Texturen für Wiese, Wald, Hügel, Straße und Stadt.
+
+## V4 · KI-Figuren (30.11.2026)
+Acht Spielfiguren als Sprites mit Lauf-Animation.
+
+## V3 · 3D-Runde (29.11.2026)
+Kompletter Neubau mit eigener WebGL-Engine: echte 3D-Welt.
+
+## V2 · Grafik-Runde (29.11.2026)
+Erste Grafik-Verbesserung nach Rückmeldung.
+
+## V1 · Etappe 1 (29.11.2026)
+Grundspiel: Reise vom Auenland nach Bruchtal, Gefährten sammeln, Schwarze Reiter.
