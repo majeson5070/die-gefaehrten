@@ -1,5 +1,8 @@
 # Changelog
 
+## V22 · Klare Sicht (01.12.2026)
+Alle Emojis in der Bedienung sind jetzt einheitliche gezeichnete Icons im selben Stil. Die Minimap ist heller und hat eine klare Umrandung, der Spieler-Punkt ist weiß mit dunklem Rand. Wiesen und Wälder haben eine feinere Vielfalt, die Ferne verschwimmt stärker im Dunst. Helden, Weggefährten, Reiter und Wölfe sind deutlich größer und werfen größere Schatten.
+
 ## V21 · Weite Welt (01.12.2026)
 Welt auf die doppelte Größe gewachsen (192 mal 144 Felder). Bruchtal liegt jetzt weit im Osten. Neue Landschaften: Nordgebirge, Düsterwald, Langwasser-See, Südmoor, Südhügel. Sieben Reiter patrouillieren die Welt. Nebel-Ansicht verbessert, man sieht jetzt bei Tag bis zum Horizont. Minimap im neuen Maßstab.
 

@@ -154,7 +154,7 @@ chk("Alle 8 Sprite-Texturen geladen", SPRITE_ORDER.every(n => sandbox.texSprites
 chk("Alle 34 Boden-/Bau-/Wasser-Texturen geladen (moor nutzt das Wald-Bild, Hoehle das Fels-Bild, Dorf das Bree-Bild)", sandbox.TERRAIN_KEYS.every(k => sandbox.texGround[k]) && sandbox.TERRAIN_KEYS.length === 34);
 chk("Err-Box leer nach Start", true); noErr("Err-Box");
 chk("Intro zeigt zuerst (started=false)", sandbox.started === false);
-chk("Siegel V21 im HUD", reg.seal._tc === "GEFÄHRTEN · STAND 01.12.2026 · V21 · WEITE WELT");
+chk("Siegel V22 im HUD", reg.seal._tc === "GEFÄHRTEN · STAND 01.12.2026 · V22 · KLARE SICHT");
 chk("Keine unbekannten GL-Aufrufe", M.unknown.length === 0);
 
 /* Erster Frame */
@@ -250,11 +250,11 @@ M.draws.length = 0; sandbox.render3D(reg.cv, sandbox.G, 0.05, 130);
 const glowDrawn = M.draws.some(d => d.tex === sandbox.texSprites.glow.t && d.count === 6);
 chk("Nacht: Licht-Hof additiv gezeichnet", glowDrawn && M.blend && M.blend[1] === glMock.ONE);
 sandbox.updHUD();
-chk("HUD: Nacht-Label", reg.dayLbl._tc === "🌙 Nacht");
+chk("HUD: Nacht-Label (SVG)", reg.dayLbl._html.indexOf("Nacht") >= 0 && reg.dayLbl._html.indexOf("ic-moon") >= 0);
 sandbox.G.t = 110; sandbox.updHUD();
-chk("HUD: Abend-Label", reg.dayLbl._tc === "🌇 Abend");
+chk("HUD: Abend-Label (SVG)", reg.dayLbl._html.indexOf("Abend") >= 0 && reg.dayLbl._html.indexOf("ic-dusk") >= 0);
 sandbox.G.t = 5; sandbox.updHUD();
-chk("HUD: Tag-Label", reg.dayLbl._tc === "☀️ Tag");
+chk("HUD: Tag-Label (SVG)", reg.dayLbl._html.indexOf("Tag") >= 0 && reg.dayLbl._html.indexOf("ic-sun") >= 0);
 
 /* Sieg */
 sandbox.G.frodo.x = 183 * 32; sandbox.G.frodo.y = 97 * 32;
@@ -304,7 +304,7 @@ sandbox.camYaw = 0; sandbox.camZoom = 1;
 noErr("Err-Box nach Kamera-Gesten");
 
 /* V9: Klangkulisse (Zaehler laufen auch ohne AudioContext) */
-chk("Ton-Knopf im HUD (an)", reg.bSnd._tc === "🔊");
+chk("V22: Ton-Knopf als SVG in der Quelle", md.indexOf('data-ic="spk"') > 0);
 chk("Sieg-Klang beim Bruchtal-Sieg gezaehlt", sandbox.SNDC.win > 0);
 sandbox.G.keys.r = true;
 pump(30); pump(30);
@@ -326,12 +326,12 @@ chk("Schwert-Klang im Kampf gezaehlt", sandbox.SNDC.hit > 0);
 chk("Wunden-Klang beim Gegenschlag gezaehlt", sandbox.SNDC.hurt > 0);
 const step0 = sandbox.SNDC.step;
 reg.bSnd.click();
-chk("Ton-Knopf stellt stumm", reg.bSnd._tc === "🔇" && sandbox.SNDON === false);
+chk("Ton-Knopf stellt stumm (SVG)", reg.bSnd._html.indexOf("ic-spkoff") >= 0 && sandbox.SNDON === false);
 sandbox.G.battle = null; sandbox.G.keys.r = true;
 pump(20);
 chk("Stumm: keine neuen Schritte", sandbox.SNDC.step === step0);
 reg.bSnd.click();
-chk("Ton-Knopf wieder an", reg.bSnd._tc === "🔊" && sandbox.SNDON === true);
+chk("Ton-Knopf wieder an (SVG)", reg.bSnd._html.indexOf("ic-spk") >= 0 && sandbox.SNDON === true);
 sandbox.G.keys.r = false;
 noErr("Err-Box nach Klang-Checks");
 
@@ -437,9 +437,9 @@ M.draws.length = 0;
 sandbox.render3D(reg.cv, sandbox.G, 0.05, 280);
 chk("Dunst: 6 Bloecke gezeichnet", M.draws.some(d => d.tex === sandbox.texSprites.mist.t && d.count === 6 * 6));
 sandbox.G.t = 120; sandbox.updHUD();
-chk("HUD: Regen-Label", reg.wxLbl._tc === "🌧 Regen");
+chk("HUD: Regen-Label (SVG)", reg.wxLbl._html.indexOf("Regen") >= 0 && reg.wxLbl._html.indexOf("ic-rain") >= 0);
 sandbox.G.t = 280; sandbox.updHUD();
-chk("HUD: Dunst-Label", reg.wxLbl._tc === "🌫 Dunst");
+chk("HUD: Dunst-Label (SVG)", reg.wxLbl._html.indexOf("Dunst") >= 0 && reg.wxLbl._html.indexOf("ic-mist") >= 0);
 sandbox.G.t = 20; sandbox.updHUD();
 chk("HUD: kein Wetter-Label bei klar", reg.wxLbl._tc === "");
 noErr("Err-Box nach Wetter-Checks");
@@ -480,7 +480,7 @@ sandbox.tickWorld(sandbox.G, 0.01);
 sandbox.updHUD();
 chk("Shop-Knopf am Gasthof sichtbar", reg.btnShop.style.display === "block");
 reg.btnShop.click();
-chk("Shop öffnet: Titel + Goldanzeige", reg.shop.style.display === "flex" && reg.shopTitle._tc.indexOf("Pony") >= 0 && reg.shopGold._tc.indexOf("12") >= 0);
+chk("Shop öffnet: Titel + Goldanzeige", reg.shop.style.display === "flex" && reg.shopTitle._html.indexOf("Pony") >= 0 && reg.shopGold._tc.indexOf("12") >= 0);
 sandbox.G.gold = 60;
 sandbox.updShop();
 chk("Kauf-Knöpfe aktiv bei 60 Münzen", reg.btnBuyPot.disabled === false && reg.btnBuyMeal.disabled === false);
@@ -489,8 +489,8 @@ chk("Salbe gekauft: 48 Münzen, 1 Salbe", sandbox.G.gold === 48 && sandbox.G.inv
 reg.btnBuyMeal.click();
 chk("Frühstück gekauft: 30 Münzen, 1 Frühstück", sandbox.G.gold === 30 && sandbox.G.inv.meal === 1);
 sandbox.updHUD();
-chk("Salben-Knopf zeigt ×1", reg.btnPot.style.display === "block" && reg.btnPot._tc.indexOf("×1") >= 0);
-chk("HUD: Münzen in der Info-Zeile", reg.infoRow._tc.indexOf("🪙") >= 0 && reg.infoRow._tc.indexOf("30") >= 0);
+chk("Salben-Knopf zeigt ×1 (SVG)", reg.btnPot.style.display === "block" && reg.btnPot._html.indexOf("×1") >= 0);
+chk("HUD: Münzen in der Info-Zeile (SVG)", reg.infoRow._html.indexOf("ic-coin") >= 0 && reg.infoRow._html.indexOf("30") >= 0);
 sandbox.G.heroes[0].hp = 15;
 reg.btnPot.click();
 chk("Salbe heilt Frodo (geklemmt bei max 40)", sandbox.G.heroes[0].hp === 40 && sandbox.G.inv.potion === 0);
@@ -624,10 +624,10 @@ sandbox.render3D(reg.cv, sandbox.G, 0.05, 800);
 chk("Herbst: 40 Blätter in einem Draw-Call", (() => { const d = M.draws.find(x => x.tex === sandbox.texSprites.leaf.t); return !!d && d.count === 40 * 6; })());
 chk("Herbst: kein Schnee", !M.draws.some(d => d.tex === sandbox.texSprites.snow.t));
 sandbox.G.t = 800; sandbox.updHUD();
-chk("HUD: Jahreszeiten-Label Herbst", reg.szLbl._tc === "🍂 Herbst");
+chk("HUD: Jahreszeiten-Label Herbst (SVG)", reg.szLbl._html.indexOf("ic-leaf") >= 0 && reg.szLbl._html.indexOf("Herbst") >= 0);
 sandbox.G.t = 1100; sandbox.updHUD();
-chk("HUD: Jahreszeiten-Label Winter", reg.szLbl._tc === "❄️ Winter");
-chk("HUD: Quest-Zähler in der Info-Zeile", reg.infoRow._tc.indexOf("🏆") >= 0);
+chk("HUD: Jahreszeiten-Label Winter (SVG)", reg.szLbl._html.indexOf("ic-snow") >= 0 && reg.szLbl._html.indexOf("Winter") >= 0);
+chk("HUD: Quest-Zähler in der Info-Zeile (SVG)", reg.infoRow._html.indexOf("ic-trophy") >= 0);
 /* Feinschliff: Gegner-Lebenspunkte im Namen */
 sandbox.G.battle = null;
 sandbox.startBattle(sandbox.G, "wolf", 0);
@@ -651,7 +651,7 @@ noErr("Err-Box nach V15-Checks");
 /* V16: Feldzug (Totensumpf, Steintroll, Ork-Späher) */
 chk("V16 Start: 8 Quests offen", sandbox.G.quests.length === 8 && sandbox.G.quests.every(q => !q.done && q.cool === 0));
 chk("V16: moor-Textur geladen (eigenes Objekt vom Wald-Bild)", !!sandbox.texGround.moor && !!sandbox.texGround.forest);
-chk("V16: Minimap kennt die Sumpf-Farbe", md.indexOf('moor: "#46543c"') > 0);
+chk("V16+V22: Minimap Sumpf-Farbe neu", md.indexOf('moor: "#55684b"') > 0);
 sandbox.G.t = 20; sandbox.G.battle = null;
 sandbox.FOG.fill(1); sandbox.fogDirty = true;
 M.draws.length = 0;
@@ -893,7 +893,7 @@ sandbox.tickWorld(sandbox.G, 0.01);
 sandbox.updHUD();
 chk("V20: Shop-Knopf am Marktstand sichtbar", reg.btnShop.style.display === "block");
 reg.btnShop.click();
-chk("V20: Shop oeffnet in Archet (Titel)", reg.shop.style.display === "flex" && reg.shopTitle._tc.indexOf("Archet") >= 0);
+chk("V20: Shop oeffnet in Archet (Titel)", reg.shop.style.display === "flex" && reg.shopTitle._html.indexOf("Archet") >= 0);
 sandbox.G.gold = 100;
 sandbox.updShop();
 chk("V20: Elixier- und Mantel-Kauf aktiv bei 100 Muenzen", reg.btnBuyEli.disabled === false && reg.btnBuyCloak.disabled === false);
@@ -902,8 +902,8 @@ chk("V20: Elixier gekauft (70 Rest, x1)", sandbox.G.gold === 70 && sandbox.G.inv
 reg.btnBuyCloak.click();
 chk("V20: Elbenmantel gekauft (30 Rest, Knopf gesperrt)", sandbox.G.gold === 30 && sandbox.G.inv.cloak === 1 && reg.btnBuyCloak.disabled === true);
 sandbox.updHUD();
-chk("V20: Elixier-Knopf zeigt x1, Mantel in Info-Zeile", reg.btnEli.style.display === "block" && reg.btnEli._tc.indexOf("×1") >= 0 && reg.infoRow._tc.indexOf("🧥") >= 0);
-chk("V20: Info-Zeile zaehlt /8 Quests", reg.infoRow._tc.indexOf("/8") >= 0);
+chk("V20: Elixier-Knopf x1 + Mantel (SVG)", reg.btnEli.style.display === "block" && reg.btnEli._html.indexOf("×1") >= 0 && reg.infoRow._html.indexOf("ic-cloak") >= 0);
+chk("V20: Info-Zeile zaehlt /8 Quests", reg.infoRow._html.indexOf("/8") >= 0);
 sandbox.G.heroes[0].max = 40; sandbox.G.heroes[0].hp = 15;
 reg.btnEli.click();
 chk("V20: Elixier heilt Frodo (geklemmt bei max 40)", sandbox.G.heroes[0].hp === 40 && sandbox.G.inv.elixir === 0);
@@ -940,8 +940,8 @@ chk("V20 Spinnen-Flucht: Kampf endet, cooldown 14", sandbox.G.battle === null &&
 sandbox.G.frodo.x = 20 * 32; sandbox.G.frodo.y = 50 * 32;
 /* Quelltext-Checks */
 chk("V20 Intro: Besiege 8 Gegner", md.indexOf("Besiege 8 Gegner") >= 0);
-chk("V20 Minimap: Hoehle #3a3a44", md.indexOf('cave: "#3a3a44"') >= 0);
-chk("V20 Minimap: Dorf #c2b091", md.indexOf('village: "#c2b091"') >= 0);
+chk("V20+V22: Hoehle #4a4a58", md.indexOf('cave: "#4a4a58"') >= 0);
+chk("V20+V22: Dorf #d1bf9f", md.indexOf('village: "#d1bf9f"') >= 0);
 chk("V20 Shop: Marktstand in Archet im Text", md.indexOf("Marktstand in Archet") >= 0);
 noErr("Err-Box nach V20-Checks");
 
@@ -972,6 +972,22 @@ M.draws.length = 0;
 sandbox.render3D(reg.cv, sandbox.G, 0.05, 20);
 let lidB = 0; for (const d of M.draws) if (d.buf === sandbox.bufFog) lidB = Math.max(lidB, d.count);
 chk("V21 Nebel-Deckel: schrumpft bei Erkundung", lidA > 160000 && lidB < lidA);
+
+/* ---- V22: KLARE SICHT (SVG-Icons, Minimap, Vielfalt, Dunst, Figuren) ---- */
+chk("V22 Siegel 3x im Spiel", (md.match(/GEFÄHRTEN · STAND 01\.12\.2026 · V22 · KLARE SICHT/g) || []).length === 3);
+chk("V22: Icon-Bibliothek vorhanden", md.indexOf("var IC = {};") > 0 && md.indexOf("function initIcons()") > 0);
+chk("V22: Richtungsknöpfe als SVG", md.indexOf('data-ic="chevU"') > 0 && md.indexOf('data-ic="chevR"') > 0);
+chk("V22: Partei als Farb-Token", reg.partyRow._html.indexOf("ptok") >= 0 && reg.partyRow._html.indexOf(">F<") >= 0);
+chk("V22: Kein Tages-Emoji mehr", md.indexOf('"🌙 Nacht"') < 0 && md.indexOf('"☀️ Tag"') < 0);
+chk("V22: Minimap-Nebel heller", md.indexOf("img.data[o] = 21;") > 0);
+chk("V22: Spieler-Marker weiß mit Rand", md.indexOf('dot(g.frodo.x / TILE, g.frodo.y / TILE, 3.2, "#ffffff")') > 0);
+chk("V22: Wiesen-Feinvielfalt (3 Oktaven)", md.indexOf("0.39 * vn2") > 0);
+chk("V22: Fern-Dunst staerker (2 Shader)", (md.match(/0\.016 \+ nf \* 0\.009/g) || []).length === 2);
+chk("V22: Helden groesser (1,5)", md.indexOf("1.5 * asp, 1.5, 1, tilt") > 0);
+chk("V22: Reiter groesser (2,0)", md.indexOf("2.0 * SPRITE_ASP.rider, 2.0") > 0);
+chk("V22: Woelfe groesser (1,15)", md.indexOf("1.15 * SPRITE_ASP.wolf * stretch, 1.15") > 0);
+chk("V22: Intro-Liste nutzt SVG-Icons", md.indexOf('data-ic="pinch"') > 0 && md.indexOf('data-ic="fogeye"') > 0 && md.indexOf('data-ic="ring"') > 0);
+
 noErr("Err-Box nach V21-Checks");
 
 console.log(pass + "/" + total + " Checks, " + fails.length + " FAIL");
