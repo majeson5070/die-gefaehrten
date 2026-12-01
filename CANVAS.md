@@ -136,7 +136,7 @@ type: "text/html"
 <button id="btnMeal"><i data-ic="meal"></i> ×0</button>
 <button id="btnEli"><i data-ic="vial"></i> ×0</button>
 <div id="hint">Sammle deine Weggefährten ein und reise nach Osten nach Bruchtal</div>
-<div id="seal">GEFÄHRTEN · STAND 01.12.2026 · V22 · KLARE SICHT</div>
+<div id="seal">GEFÄHRTEN · STAND 01.12.2026 · V23 · FELDZUG III</div>
 <div id="dialog">
   <div id="dlgName"></div>
   <div id="dlgTxt"></div>
@@ -179,7 +179,7 @@ type: "text/html"
       <li><i data-ic="cloud"></i> <b>Wetter:</b> Regen und Dunst ziehen ab und zu auf und wieder ab</li>
       <li><i data-ic="tap"></i> <b>Tippen zum Gehen:</b> Tippe kurz auf den Boden, dann läuft Frodo dorthin. Mit zwei Fingern drehst und zoomst du die Kamera</li>
       <li><i data-ic="bag"></i> <b>Händler:</b> Im Gasthof in Bree und am Marktstand in Archet kaufst du Salben, Mahlzeiten, Elixiere und den Elbenmantel (Reiter entdecken dich dann später)</li>
-      <li><i data-ic="trophy"></i> <b>Nebenquests:</b> Besiege 8 Gegner: die Alte Weide, den Barrow-Wächter, den Hexenkönig auf Dol Guldur, den Steintroll und den Ork-Späher im Totensumpf, Gollum in der Höhle am Wetterberg, die Ork-Plünderer vor Archet und die Riesenspinne im Dunkelgrund. Es gibt Gold und heilende Sachen.</li>
+      <li><i data-ic="trophy"></i> <b>Nebenquests:</b> Besiege 11 Gegner: die Alte Weide, den Barrow-Wächter, den Hexenkönig auf Dol Guldur, den Steintroll und den Ork-Späher im Totensumpf, Gollum in der Höhle am Wetterberg, die Ork-Plünderer vor Archet, die Riesenspinne im Dunkelgrund, den Steinwächter im Nordgebirge, den Tiefenwächter am Langwasser-See und den Schattenwurm im Düsterwald. Es gibt Gold und heilende Sachen.</li>
       <li><i data-ic="leaf"></i> <b>Jahreszeiten:</b> Alle 2 Tage wechselt die Jahreszeit. Im Herbst wirbeln Blätter, im Winter schneit es</li>
       <li><i data-ic="eye"></i> <b>Nachts jagen dich die Schwarzen Reiter!</b> Tagsüber sind sie langsamer - raste im Gasthof in Bree</li>
       <li><i data-ic="swords"></i> Bei Begegnungen: <b>Kämpfen</b> (alle Helden schlagen zu) oder <b>Fliehen</b> (nachts schwerer)</li>
@@ -188,7 +188,7 @@ type: "text/html"
     <p style="font-size:13px; opacity:0.75;">Ziel: Bruchtal im Osten erreichen, ehe Frodo fällt.</p>
     <button class="start" id="bStart"><i data-ic="ring"></i> Neue Reise beginnen</button>
     <button class="start" id="bCont" style="display:none; margin-top:8px;"><i data-ic="save"></i> Gespeicherte Reise fortsetzen</button>
-    <div class="verline">GEFÄHRTEN · STAND 01.12.2026 · V22 · KLARE SICHT · inoffizielle Fan-Hommage an The Lord of the Rings, Vol. I (1990)</div>
+    <div class="verline">GEFÄHRTEN · STAND 01.12.2026 · V23 · FELDZUG III · inoffizielle Fan-Hommage an The Lord of the Rings, Vol. I (1990)</div>
   </div>
 </div>
 <div class="overlay" id="end" style="display:none;">
@@ -196,7 +196,7 @@ type: "text/html"
     <h1 id="endTitle" style="font-size:26px;"></h1>
     <p id="endText"></p>
     <button class="start" id="bAgain"><i data-ic="redo"></i> Neue Reise</button>
-    <div class="verline">GEFÄHRTEN · STAND 01.12.2026 · V22 · KLARE SICHT</div>
+    <div class="verline">GEFÄHRTEN · STAND 01.12.2026 · V23 · FELDZUG III</div>
   </div>
 </div>
 <script>
@@ -310,7 +310,10 @@ var ENEMIES = {
   troll: { name: "Steintroll", hp: 110, dmg: 16, emoji: "🗿" },
   ork: { name: "Ork-Späher", hp: 45, dmg: 9, emoji: "👹" },
   gollum: { name: "Gollum", hp: 90, dmg: 15, emoji: "🐟" },
-  spinne: { name: "Riesenspinne", hp: 95, dmg: 14, emoji: "🕷️" }
+  spinne: { name: "Riesenspinne", hp: 95, dmg: 14, emoji: "🕷️" },
+  steinwaechter: { name: "Steinwächter", hp: 150, dmg: 18, emoji: "🗿" },
+  tiefenw: { name: "Tiefenwächter", hp: 125, dmg: 16, emoji: "🐙" },
+  schattenwurm: { name: "Schattenwurm", hp: 105, dmg: 14, emoji: "🐍" }
 };
 var ITEM_DEFS = {
   potion: { name: "Athelas-Salbe", price: 12 },
@@ -326,7 +329,10 @@ var QUESTS = [
   { id: "ork", kind: "ork", x: 60, y: 60, r: 50, gold: 40, items: { potion: 1 }, title: "Der Ork-Späher am Sumpfrand" },
   { id: "grotte", kind: "gollum", x: 77, y: 31, r: 48, gold: 70, items: { elixir: 1 }, title: "Gollum in der Höhle am Wetterberg" },
   { id: "archet", kind: "ork", x: 59, y: 16, r: 46, gold: 50, items: { potion: 1 }, title: "Ork-Plünderer vor Archet" },
-  { id: "spinne", kind: "spinne", x: 86, y: 33, r: 46, gold: 65, items: { elixir: 1, potion: 1 }, title: "Die Riesenspinne von Dunkelgrund" }
+  { id: "spinne", kind: "spinne", x: 86, y: 33, r: 46, gold: 65, items: { elixir: 1, potion: 1 }, title: "Die Riesenspinne von Dunkelgrund" },
+  { id: "gebirge", kind: "steinwaechter", x: 163, y: 13, r: 48, gold: 80, items: { elixir: 1, potion: 1 }, title: "Der Steinwächter im Nordgebirge" },
+  { id: "langwasser", kind: "tiefenw", x: 147, y: 92, r: 50, gold: 75, items: { meal: 1, potion: 1 }, title: "Der Tiefenwächter am Langwasser-See" },
+  { id: "duesterwald", kind: "schattenwurm", x: 124, y: 71, r: 48, gold: 70, items: { elixir: 1 }, title: "Der Schattenwurm im Düsterwald" }
 ];
 
 function createGame(rng){
@@ -487,7 +493,7 @@ function battleRound(g, action){
     g.t += 6;
     if (bt.hp <= 0){ endBattle(g, res); return res; }
   } else {
-    let p = (bt.kind === "nazgul" || bt.kind === "hexe" || bt.kind === "troll" || bt.kind === "gollum") ? 0.15 + (1 - nf) * 0.15 : 0.45 + (1 - nf) * 0.2;
+    let p = (bt.kind === "nazgul" || bt.kind === "hexe" || bt.kind === "troll" || bt.kind === "gollum" || bt.kind === "steinwaechter" || bt.kind === "tiefenw") ? 0.15 + (1 - nf) * 0.15 : 0.45 + (1 - nf) * 0.2;
     if (g.rng() < p){
       res.fled = true; bt.endFled = true;
       res.lines.push("Entkommen! Ihr rennt, was die Beine hergeben.");
@@ -753,6 +759,7 @@ function pushTexTri(arr, a, b, c, au, av, bu, bv, cu, cv, col){
   arr.push(a[0], a[1], a[2], au, av, r, g, bl,
     b[0], b[1], b[2], bu, bv, r, g, bl,
     c[0], c[1], c[2], cu, cv, r, g, bl);
+  if (arr.__sec) arr.__sec.push([Math.min(191, Math.max(0, (a[2] / 12) | 0) * 16 + Math.min(15, Math.max(0, (a[0] / 12) | 0))), 3]);
 }
 function pushTexQuad(arr, a, b, c, d, auv, buv, cuv, duv, col){
   pushTexTri(arr, a, b, c, auv[0], auv[1], buv[0], buv[1], cuv[0], cuv[1], col);
@@ -833,7 +840,7 @@ function buildWorldMesh(){
   const WQ = [];
   const rnd = mulberry32(20261129);
   function jr(a){ return (rnd() - 0.5) * a; }
-  const GT = {}; for (const k of TERRAIN_KEYS) GT[k] = [];
+  const GT = {}; for (const k of TERRAIN_KEYS){ GT[k] = []; GT[k].__sec = []; }
   for (let ty = 0; ty < MH; ty++) for (let tx = 0; tx < MW; tx++){
     const b = biomeAt(tx, ty), h = TILE_H[b] || 0;
     const col = C3[b] || C3.grass;
@@ -969,6 +976,17 @@ function buildWorldMesh(){
   txCone(GT.bark, 87.1, nsh, 32.3, 0.42, 0.45, [0.25, 0.22, 0.2], 5);
   pushTexQuad(GT.ivory, [85.5, nsh + 0.9, 33.7], [86.7, nsh + 0.9, 33.7], [86.7, nsh, 33.7], [85.5, nsh, 33.7],
     [85.5, nsh + 0.9], [86.7, nsh + 0.9], [86.7, nsh], [85.5, nsh], [0.9, 0.88, 0.94]);
+  /* V23: Quest-Orte im Norden, Osten und Sueden */
+  const sh = tileHAt(163, 13);
+  txBox(GT.stone, 162.3, sh, 12.4, 0.34, 0.62, 0.34, [0.72, 0.7, 0.66]);
+  txBox(GT.stone, 163.8, sh, 13.7, 0.4, 0.85, 0.4, [0.68, 0.66, 0.62]);
+  txBox(GT.stone, 164.2, sh, 12.1, 0.26, 0.4, 0.26, [0.75, 0.73, 0.7]);
+  const lh = tileHAt(147, 92);
+  txBox(GT.stone, 146.2, lh, 91.2, 0.3, 0.42, 0.3, [0.42, 0.4, 0.38]);
+  txBox(GT.stone, 147.9, lh, 92.8, 0.36, 0.55, 0.36, [0.38, 0.37, 0.36]);
+  const wh = tileHAt(124, 71);
+  txCone(GT.bark, 123.2, wh, 70.3, 0.45, 0.7, [0.16, 0.14, 0.13], 5);
+  txCone(GT.bark, 125.1, wh, 71.8, 0.38, 0.6, [0.19, 0.16, 0.15], 5);
   /* Bruchtal: 3 goldgedeckte Türme + Wasserfall */
   const eh = TILE_H.elf;
   for (const tdx of [-1.3, 0, 1.3]){
@@ -980,13 +998,41 @@ function buildWorldMesh(){
   pushTexQuad(WQ, [181.35, eh + 1.4, 97.0], [181.75, eh + 1.4, 97.0], [181.75, eh, 97.0], [181.35, eh, 97.0],
     [181.35, eh + 1.4], [181.75, eh + 1.4], [181.75, eh], [181.35, eh], [0.95, 0.98, 1.0]);
   /* Buffer hochladen */
+  /* V23: Quad-Sortierung je Sektor (12x12 Kacheln) fuer Frustum-Culling */
   groundBufs = {};
   for (const k of TERRAIN_KEYS){
-    if (!GT[k].length) continue;
+    const src = GT[k];
+    if (!src.length) continue;
+    const log = src.__sec || [];
+    if (!log.length){
+      const gbf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, gbf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(src), gl.STATIC_DRAW);
+      groundBufs[k] = { buf: gbf, n: src.length / 8, sec: [], all: true };
+      continue;
+    }
+    const buckets = [];
+    let off = 0;
+    for (let i = 0; i < log.length; i++){
+      const e = log[i];
+      (buckets[e[0]] || (buckets[e[0]] = [])).push([off, e[1]]);
+      off += e[1];
+    }
+    const out = [], sec = [];
+    for (let si = 0; si < 192; si++){
+      const list = buckets[si];
+      if (!list || !list.length) continue;
+      const st = out.length / 8;
+      let cnt = 0;
+      for (let j = 0; j < list.length; j++){
+        for (let v = list[j][0] * 8, ve = (list[j][0] + list[j][1]) * 8; v < ve; v++) out.push(src[v]);
+        cnt += list[j][1];
+      }
+      sec.push({ s: st, c: cnt, i: si });
+    }
     const gb = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, gb);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(GT[k]), gl.STATIC_DRAW);
-    groundBufs[k] = { buf: gb, n: GT[k].length / 8 };
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(out), gl.STATIC_DRAW);
+    groundBufs[k] = { buf: gb, n: out.length / 8, sec: sec };
   }
   bufWater = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, bufWater);
@@ -1220,6 +1266,64 @@ function buildSprites(){
     x.fillRect(13, 42, 22, 3);
     x.fillStyle = "#3a2a18";
     x.fillRect(19, 58, 4, 6); x.fillRect(25, 58, 4, 6);
+  });
+  makeTex("steinwaechter", 48, 64, function(x){
+    x.fillStyle = "#6e6a60";
+    x.beginPath(); x.moveTo(24, 4); x.lineTo(38, 22); x.lineTo(35, 58); x.lineTo(13, 58); x.lineTo(10, 22); x.closePath(); x.fill();
+    x.fillStyle = "#7d796e";
+    x.beginPath(); x.moveTo(24, 4); x.lineTo(31, 22); x.lineTo(29, 58); x.lineTo(19, 58); x.lineTo(17, 22); x.closePath(); x.fill();
+    x.fillStyle = "#5c5850";
+    x.fillRect(13, 30, 8, 3); x.fillRect(28, 36, 8, 3); x.fillRect(17, 44, 5, 2.5);
+    x.fillStyle = "#8a9a6a";
+    x.beginPath(); x.ellipse(15, 20, 5, 3, 0.4, 0, 7); x.fill();
+    x.beginPath(); x.ellipse(34, 18, 4.5, 2.6, -0.5, 0, 7); x.fill();
+    x.fillStyle = "#9ad0ff";
+    x.beginPath(); x.arc(20, 14, 2.6, 0, 7); x.arc(28, 14, 2.6, 0, 7); x.fill();
+    x.fillStyle = "#d8f0ff";
+    x.beginPath(); x.arc(20, 14, 1.1, 0, 7); x.arc(28, 14, 1.1, 0, 7); x.fill();
+    x.fillStyle = "#55524a";
+    x.fillRect(16, 52, 6, 6); x.fillRect(26, 52, 6, 6);
+  });
+  makeTex("tiefenw", 64, 48, function(x){
+    x.strokeStyle = "#2e4a3a"; x.lineWidth = 3.4;
+    x.beginPath();
+    x.moveTo(22, 30); x.quadraticCurveTo(10, 26, 6, 40);
+    x.moveTo(20, 34); x.quadraticCurveTo(14, 40, 16, 46);
+    x.moveTo(42, 30); x.quadraticCurveTo(54, 26, 58, 40);
+    x.moveTo(44, 34); x.quadraticCurveTo(50, 40, 48, 46);
+    x.stroke();
+    x.fillStyle = "#375c46";
+    x.beginPath(); x.ellipse(32, 26, 12, 14, 0, 0, 7); x.fill();
+    x.fillStyle = "#437052";
+    x.beginPath(); x.ellipse(32, 16, 9, 10, 0, 0, 7); x.fill();
+    x.fillStyle = "#ffd76a";
+    x.beginPath(); x.arc(28, 14, 2.4, 0, 7); x.arc(36, 14, 2.4, 0, 7); x.fill();
+    x.fillStyle = "#26140a";
+    x.beginPath(); x.arc(28, 14, 1, 0, 7); x.arc(36, 14, 1, 0, 7); x.fill();
+    x.fillStyle = "#2e4a3a";
+    x.beginPath(); x.moveTo(30, 24); x.lineTo(34, 24); x.lineTo(32, 31); x.closePath(); x.fill();
+  });
+  makeTex("schattenwurm", 48, 64, function(x){
+    x.strokeStyle = "#2a2033"; x.lineWidth = 7; x.lineCap = "round";
+    x.beginPath(); x.moveTo(12, 58); x.quadraticCurveTo(38, 50, 30, 36); x.quadraticCurveTo(20, 26, 28, 14); x.stroke();
+    x.strokeStyle = "#3a2c46"; x.lineWidth = 5;
+    x.beginPath(); x.moveTo(13, 57); x.quadraticCurveTo(36, 49, 29, 36); x.quadraticCurveTo(21, 27, 28, 15); x.stroke();
+    x.fillStyle = "#443352";
+    x.beginPath(); x.ellipse(29, 12, 7, 8, -0.2, 0, 7); x.fill();
+    x.fillStyle = "#ff6b4a";
+    x.beginPath(); x.arc(26, 11, 1.6, 0, 7); x.arc(32, 10, 1.6, 0, 7); x.fill();
+    x.fillStyle = "#241410";
+    x.beginPath(); x.arc(26, 11, 0.7, 0, 7); x.arc(32, 10, 0.7, 0, 7); x.fill();
+    x.fillStyle = "#8fd6a0";
+    x.beginPath(); x.moveTo(25, 15); x.quadraticCurveTo(24, 19, 27, 17); x.fill();
+  });
+  makeTex("fly", 16, 16, function(x){
+    const g = x.createRadialGradient(8, 8, 0.5, 8, 8, 7);
+    g.addColorStop(0, "rgba(255,236,150,0.95)");
+    g.addColorStop(0.5, "rgba(255,214,90,0.5)");
+    g.addColorStop(1, "rgba(255,200,60,0)");
+    x.fillStyle = g;
+    x.beginPath(); x.arc(8, 8, 7, 0, 7); x.fill();
   });
   makeTex("shadow", 48, 48, function(x){
     const g = x.createRadialGradient(24, 24, 2, 24, 24, 22);
@@ -1491,6 +1595,55 @@ function drawLeaves(inten, fx, fz, tSec){
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.DYNAMIC_DRAW);
   gl.drawArrays(gl.TRIANGLES, 0, n * 6);
 }
+/* V23: Frustum-Culling - nur Sektoren vor der Kamera zeichnen (Performance) */
+var secVis = new Uint8Array(192);
+function frustumPlanes(m){
+  return [
+    [m[3] + m[0], m[7] + m[4], m[11] + m[8], m[15] + m[12]],
+    [m[3] - m[0], m[7] - m[4], m[11] - m[8], m[15] - m[12]],
+    [m[3] + m[1], m[7] + m[5], m[11] + m[9], m[15] + m[13]],
+    [m[3] - m[1], m[7] - m[5], m[11] - m[9], m[15] - m[13]]
+  ];
+}
+function updateSecVis(planes){
+  for (let si = 0; si < 192; si++){
+    const x0 = (si % 16) * 12, z0 = ((si / 16) | 0) * 12;
+    let vis = 0;
+    for (let c = 0; c < 8 && !vis; c++){
+      const px = x0 + (c & 1) * 12;
+      const py = (c & 2) ? 5.5 : -0.6;
+      const pz = z0 + ((c >> 2) & 1) * 12;
+      vis = 1;
+      for (let pi = 0; pi < 4; pi++){
+        const P = planes[pi];
+        if (P[0] * px + P[1] * py + P[2] * pz + P[3] < 0){ vis = 0; break; }
+      }
+    }
+    secVis[si] = vis;
+  }
+}
+/* V23: Gluehwuermchen in der Nacht */
+function drawFireflies(fx, fz, tSec){
+  const S = texSprites.fly;
+  if (!S) return;
+  const arr = [];
+  const n = 22;
+  for (let i = 0; i < n; i++){
+    const a = (i * 47.9) % 6.283;
+    const r = 2 + (i * 7.3) % 12;
+    const dx = fx + Math.cos(a + tSec * 0.11 + i) * r;
+    const dz = fz + Math.sin(a + tSec * 0.09 + i * 1.7) * r;
+    const y = tileHAt(dx, dz) + 0.5 + 0.35 * Math.sin(tSec * 1.1 + i * 2.1) + 0.3;
+    const bl = 0.45 + 0.5 * Math.sin(tSec * 2.2 + i * 2.7);
+    pushBill(arr, dx, y, dz, 0.14, 0.14, "fly", Math.max(0.15, bl), 0);
+  }
+  if (!arr.length) return;
+  gl.bindTexture(gl.TEXTURE_2D, S.t);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  gl.bindBuffer(gl.ARRAY_BUFFER, bufBill);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.DYNAMIC_DRAW);
+  gl.drawArrays(gl.TRIANGLES, 0, n * 6);
+}
 /* ---- Haupt-Zeichnung pro Frame ---- */
 function render3D(cv, g, dt, nowSec){
   const nf = nightF(g.t);
@@ -1520,6 +1673,7 @@ function render3D(cv, g, dt, nowSec){
   mMul(mPV, mP, mV);
   /* Gemalte Boden- und Bauwerk-Texturen je Gelände */
   if (groundBufs){
+    updateSecVis(frustumPlanes(mPV));
     gl.useProgram(pGround.p);
     gl.uniformMatrix4fv(pGround.u.uPV, false, mPV);
     gl.uniform3f(pGround.u.uEye, camEye[0], camEye[1], camEye[2]);
@@ -1538,7 +1692,12 @@ function render3D(cv, g, dt, nowSec){
       gl.vertexAttribPointer(pGround.a.aPos, 3, gl.FLOAT, false, 32, 0);
       gl.vertexAttribPointer(pGround.a.aUV, 2, gl.FLOAT, false, 32, 12);
       gl.vertexAttribPointer(pGround.a.aCol, 3, gl.FLOAT, false, 32, 20);
-      gl.drawArrays(gl.TRIANGLES, 0, GM.n);
+      if (GM.all){ gl.drawArrays(gl.TRIANGLES, 0, GM.n); continue; }
+      for (let i = 0; i < GM.sec.length; i++){
+        const S = GM.sec[i];
+        if (!secVis[S.i]) continue;
+        gl.drawArrays(gl.TRIANGLES, S.s, S.c);
+      }
     }
   }
   /* Wasser */
@@ -1613,7 +1772,7 @@ function render3D(cv, g, dt, nowSec){
   }
   /* Wetter (V12): Dunst unten, Regen dahinter, Figuren bleiben scharf davor */
   const W = weatherAt(g.t);
-  if (W.mist > 0.01 || W.rain > 0.01 || SEA.snow > 0.01 || SEA.leaves > 0.01){
+  if (W.mist > 0.01 || W.rain > 0.01 || SEA.snow > 0.01 || SEA.leaves > 0.01 || nf > 0.45){
     gl.useProgram(pBill.p);
     gl.uniformMatrix4fv(pBill.u.uPV, false, mPV);
     gl.uniform1i(pBill.u.uTex, 0);
@@ -1627,6 +1786,7 @@ function render3D(cv, g, dt, nowSec){
     if (SEA.leaves > 0.01) drawLeaves(SEA.leaves, fx, fz, g.t);
     if (W.rain > 0.01) drawRain(W.rain, fx, fz, g.t);
     if (SEA.snow > 0.01) drawSnow(SEA.snow, fx, fz, g.t);
+    if (nf > 0.45) drawFireflies(fx, fz, g.t);
   }
   /* Sprites: pro Textur ein eigener Durchlauf */
   gl.useProgram(pBill.p);
@@ -1679,9 +1839,9 @@ function render3D(cv, g, dt, nowSec){
     if (g.quests[i].done || g.quests[i].cool > 0) continue;
     if (!fogAt(q.x, q.y)) continue;
     const bob = q.kind === "weide" ? 0 : Math.sin(g.t * 1.7 + i * 1.3) * 0.06;
-    const hgt = q.kind === "weide" ? 2.4 : q.kind === "barrow" ? 1.4 : q.kind === "troll" ? 2.6 : q.kind === "ork" ? 1.7 : q.kind === "gollum" ? 1.45 : q.kind === "spinne" ? 1.15 : 2.0;
+    const hgt = q.kind === "weide" ? 2.4 : q.kind === "barrow" ? 1.4 : q.kind === "troll" ? 2.6 : q.kind === "ork" ? 1.7 : q.kind === "gollum" ? 1.45 : q.kind === "spinne" ? 1.15 : q.kind === "steinwaechter" ? 2.7 : q.kind === "tiefenw" ? 1.5 : q.kind === "schattenwurm" ? 1.9 : 2.0;
     drawShadow(q.x, q.y, hgt * 0.5, 0.4);
-    drawThick(q.kind, [q.x, tileHAt(q.x, q.y) + hgt / 2 + bob, q.y], q.kind === "spinne" ? 1.5 : hgt * 0.75, hgt, 1, 0);
+    drawThick(q.kind, [q.x, tileHAt(q.x, q.y) + hgt / 2 + bob, q.y], q.kind === "spinne" ? 1.5 : q.kind === "tiefenw" ? 1.9 : hgt * 0.75, hgt, 1, 0);
   }
   /* V20: Haendler in Archet (steht am Marktstand) */
   if (fogAt(MERCHANT.x, MERCHANT.y)){
@@ -1811,7 +1971,7 @@ function drawMini(ctx, g){
   for (const r of g.riders) if (r.stun <= 0 && fogAt(r.x / TILE, r.y / TILE)) dot(r.x / TILE, r.y / TILE, 3, "#ff4d4d");
   for (const wf of g.wolves) if (fogAt(wf.x / TILE, wf.y / TILE)) dot(wf.x / TILE, wf.y / TILE, 2, "#aab");
   for (let i = 0; i < QUESTS.length; i++){
-    if (!g.quests[i].done && g.quests[i].cool <= 0 && fogAt(QUESTS[i].x, QUESTS[i].y)) dot(QUESTS[i].x, QUESTS[i].y, 2.5, "#c58aff");
+    if (!g.quests[i].done && g.quests[i].cool <= 0 && fogAt(QUESTS[i].x, QUESTS[i].y)){ const pul = Math.floor(g.t * 1.4) % 2; dot(QUESTS[i].x, QUESTS[i].y, pul ? 2.5 : 3.6, pul ? "#c58aff" : "#ffd76a"); }
   }
   dot(g.frodo.x / TILE, g.frodo.y / TILE, 4.6, "rgba(10,14,26,0.85)");
   dot(g.frodo.x / TILE, g.frodo.y / TILE, 3.2, "#ffffff");
@@ -2213,9 +2373,9 @@ function showEnd(won){
   if (won){
     const alive = G.heroes.filter(h => !h.dead).map(h => HERO_DEFS[h.id].name).join(", ");
     t.textContent = "🏆 Bruchtal erreicht!";
-    x.textContent = "Die Gemeinschaft ist vereint! Im Tal schließen sich Legolas, Gimli und Boromir an. " +
+    x.innerHTML = "Die Gemeinschaft ist vereint! Im Tal schließen sich Legolas, Gimli und Boromir an. " +
       "Dabei: " + alive + ". Andúril-Bruchstücke: " + G.frags + "/3. Quests: " +
-      G.quests.filter(function(q){ return q.done; }).length + "/8 erledigt · 🪙 " + G.gold + " Münzen gesammelt.";
+      G.quests.filter(function(q){ return q.done; }).length + "/11 erledigt · " + IC.coin + " " + G.gold + " Münzen gesammelt.";
   } else {
     t.textContent = "💀 Der Ring ist verloren";
     x.textContent = "Frodo ist gefallen. Die Schwarzen Reiter haben den Einen Ring. Versuche es erneut - raste im Gasthof und meide die Nacht!";
@@ -2238,7 +2398,7 @@ function updHUD(){
   const alive = G.heroes.filter(h => !h.dead);
   $("partyRow").innerHTML = alive.map(h => { const t = PTOK[h.id]; return t ? '<span class="ptok" style="background:' + t[1] + '">' + t[0] + "</span>" : ""; }).join("");
   const qdone = G.quests.filter(function(q){ return q.done; }).length;
-  $("infoRow").innerHTML = IC.star + " Andúril " + G.frags + "/3 · " + IC.users + " " + alive.length + "/6 · " + IC.trophy + " " + qdone + "/8 · " + IC.coin + " " + G.gold + (G.inv.cloak ? " · " + IC.cloak : "");
+  $("infoRow").innerHTML = IC.star + " Andúril " + G.frags + "/3 · " + IC.users + " " + alive.length + "/6 · " + IC.trophy + " " + qdone + "/11 · " + IC.coin + " " + G.gold + (G.inv.cloak ? " · " + IC.cloak : "");
   const nf = nightF(G.t);
   $("dayLbl").innerHTML = nf > 0.5 ? IC.moon + " Nacht" : nf > 0.1 ? IC.dusk + " Abend" : IC.sun + " Tag";
   const wf = weatherAt(G.t);
@@ -2290,8 +2450,9 @@ function main(){
   initUI(cv);
   camX = G.frodo.x / TILE;
   camY = G.frodo.y / TILE;
+  var renderScale = 1.0, perfAcc = 0, perfN = 0;
   function resize(){
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const dpr = Math.min(2, window.devicePixelRatio || 1) * renderScale;
     cv.width = Math.floor(cv.clientWidth * dpr);
     cv.height = Math.floor(cv.clientHeight * dpr);
     gl.viewport(0, 0, cv.width, cv.height);
@@ -2311,6 +2472,15 @@ function main(){
     fogExplore(G);
     if (started && !G.over){ saveT += dt; if (saveT > 4){ saveT = 0; saveGame(); } }
     render3D(cv, G, dt, now / 1000);
+    if (started){
+      perfAcc += dt; perfN++;
+      if (perfN >= 90){
+        const avg = perfAcc / perfN;
+        if (avg > 0.034 && renderScale > 0.72){ renderScale = Math.max(0.72, renderScale - 0.14); resize(); }
+        else if (avg < 0.021 && renderScale < 1.0){ renderScale = Math.min(1.0, renderScale + 0.14); resize(); }
+        perfAcc = 0; perfN = 0;
+      }
+    }
     hudT += dt;
     if (hudT > 0.15){
       hudT = 0;
