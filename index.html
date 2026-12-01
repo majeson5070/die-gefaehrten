@@ -130,7 +130,7 @@
 <button id="btnMeal"><i data-ic="meal"></i> ×0</button>
 <button id="btnEli"><i data-ic="vial"></i> ×0</button>
 <div id="hint">Sammle deine Weggefährten ein und reise nach Osten nach Bruchtal</div>
-<div id="seal">GEFÄHRTEN · STAND 01.12.2026 · V23 · FELDZUG III</div>
+<div id="seal">GEFÄHRTEN · STAND 01.12.2026 · V24 · AUENLAND</div>
 <div id="dialog">
   <div id="dlgName"></div>
   <div id="dlgTxt"></div>
@@ -173,7 +173,7 @@
       <li><i data-ic="cloud"></i> <b>Wetter:</b> Regen und Dunst ziehen ab und zu auf und wieder ab</li>
       <li><i data-ic="tap"></i> <b>Tippen zum Gehen:</b> Tippe kurz auf den Boden, dann läuft Frodo dorthin. Mit zwei Fingern drehst und zoomst du die Kamera</li>
       <li><i data-ic="bag"></i> <b>Händler:</b> Im Gasthof in Bree und am Marktstand in Archet kaufst du Salben, Mahlzeiten, Elixiere und den Elbenmantel (Reiter entdecken dich dann später)</li>
-      <li><i data-ic="trophy"></i> <b>Nebenquests:</b> Besiege 11 Gegner: die Alte Weide, den Barrow-Wächter, den Hexenkönig auf Dol Guldur, den Steintroll und den Ork-Späher im Totensumpf, Gollum in der Höhle am Wetterberg, die Ork-Plünderer vor Archet, die Riesenspinne im Dunkelgrund, den Steinwächter im Nordgebirge, den Tiefenwächter am Langwasser-See und den Schattenwurm im Düsterwald. Es gibt Gold und heilende Sachen.</li>
+      <li><i data-ic="trophy"></i> <b>Nebenquests:</b> Besiege 13 Gegner: die Alte Weide, den Barrow-Wächter, den Hexenkönig auf Dol Guldur, den Steintroll und den Ork-Späher im Totensumpf, Gollum in der Höhle am Wetterberg, die Ork-Plünderer vor Archet, die Riesenspinne im Dunkelgrund, den Steinwächter im Nordgebirge, den Tiefenwächter am Langwasser-See und den Schattenwurm im Düsterwald, den Rudelführer in der Höhle im Auenland und das Wildschwein im Auenwald. Es gibt Gold und heilende Sachen.</li>
       <li><i data-ic="leaf"></i> <b>Jahreszeiten:</b> Alle 2 Tage wechselt die Jahreszeit. Im Herbst wirbeln Blätter, im Winter schneit es</li>
       <li><i data-ic="eye"></i> <b>Nachts jagen dich die Schwarzen Reiter!</b> Tagsüber sind sie langsamer - raste im Gasthof in Bree</li>
       <li><i data-ic="swords"></i> Bei Begegnungen: <b>Kämpfen</b> (alle Helden schlagen zu) oder <b>Fliehen</b> (nachts schwerer)</li>
@@ -182,7 +182,7 @@
     <p style="font-size:13px; opacity:0.75;">Ziel: Bruchtal im Osten erreichen, ehe Frodo fällt.</p>
     <button class="start" id="bStart"><i data-ic="ring"></i> Neue Reise beginnen</button>
     <button class="start" id="bCont" style="display:none; margin-top:8px;"><i data-ic="save"></i> Gespeicherte Reise fortsetzen</button>
-    <div class="verline">GEFÄHRTEN · STAND 01.12.2026 · V23 · FELDZUG III · inoffizielle Fan-Hommage an The Lord of the Rings, Vol. I (1990)</div>
+    <div class="verline">GEFÄHRTEN · STAND 01.12.2026 · V24 · AUENLAND · inoffizielle Fan-Hommage an The Lord of the Rings, Vol. I (1990)</div>
   </div>
 </div>
 <div class="overlay" id="end" style="display:none;">
@@ -190,7 +190,7 @@
     <h1 id="endTitle" style="font-size:26px;"></h1>
     <p id="endText"></p>
     <button class="start" id="bAgain"><i data-ic="redo"></i> Neue Reise</button>
-    <div class="verline">GEFÄHRTEN · STAND 01.12.2026 · V23 · FELDZUG III</div>
+    <div class="verline">GEFÄHRTEN · STAND 01.12.2026 · V24 · AUENLAND</div>
   </div>
 </div>
 <script>
@@ -239,6 +239,9 @@ function biomeAt(tx, ty){
   if (db < 4.6) return "town";
   if (db < 6) return "wall";
   if (dist(tx, ty, 6, 40) < 2.4) return "house";
+  /* V24: Hobbit-Huegel und Bauernhoefe im Auenland */
+  if (dist(tx, ty, 13, 46) < 1.9 || dist(tx, ty, 33, 34) < 1.9 || dist(tx, ty, 16, 57) < 1.9) return "house";
+  if (dist(tx, ty, 44, 30) < 1.6 || dist(tx, ty, 10, 52) < 1.6) return "house";
   if (dist(tx, ty, 77, 31) < 2.6) return "cave";
   if (dist(tx, ty, 63, 20) < 3.2) return "village";
   if (dist(tx, ty, 26, 48) < 8 || dist(tx, ty, 30, 22) < 7) return "forest";
@@ -297,6 +300,8 @@ var RIDER_PATROLS = [
 ];
 var ENEMIES = {
   wolf: { name: "Wilder Wolf", hp: 26, dmg: 6, emoji: "🐺" },
+  wolfsrudel: { name: "Rudelführer", hp: 60, dmg: 11, emoji: "🐺" },
+  eber: { name: "Wildschwein", hp: 45, dmg: 9, emoji: "🐗" },
   nazgul: { name: "Schwarzer Reiter", hp: 90, dmg: 16, emoji: "🦇" },
   weide: { name: "Alte Weide", hp: 60, dmg: 10, emoji: "🌳" },
   barrow: { name: "Barrow-Wächter", hp: 75, dmg: 13, emoji: "💀" },
@@ -326,7 +331,9 @@ var QUESTS = [
   { id: "spinne", kind: "spinne", x: 86, y: 33, r: 46, gold: 65, items: { elixir: 1, potion: 1 }, title: "Die Riesenspinne von Dunkelgrund" },
   { id: "gebirge", kind: "steinwaechter", x: 163, y: 13, r: 48, gold: 80, items: { elixir: 1, potion: 1 }, title: "Der Steinwächter im Nordgebirge" },
   { id: "langwasser", kind: "tiefenw", x: 147, y: 92, r: 50, gold: 75, items: { meal: 1, potion: 1 }, title: "Der Tiefenwächter am Langwasser-See" },
-  { id: "duesterwald", kind: "schattenwurm", x: 124, y: 71, r: 48, gold: 70, items: { elixir: 1 }, title: "Der Schattenwurm im Düsterwald" }
+  { id: "duesterwald", kind: "schattenwurm", x: 124, y: 71, r: 48, gold: 70, items: { elixir: 1 }, title: "Der Schattenwurm im Düsterwald" },
+  { id: "wolfsbau", kind: "wolfsrudel", x: 40, y: 10, r: 46, gold: 35, items: { potion: 1 }, title: "Der Rudelführer in der Höhle" },
+  { id: "auerwald", kind: "eber", x: 27, y: 19, r: 46, gold: 40, items: { meal: 1 }, title: "Das Wildschwein im Auenwald" }
 ];
 
 function createGame(rng){
@@ -487,7 +494,7 @@ function battleRound(g, action){
     g.t += 6;
     if (bt.hp <= 0){ endBattle(g, res); return res; }
   } else {
-    let p = (bt.kind === "nazgul" || bt.kind === "hexe" || bt.kind === "troll" || bt.kind === "gollum" || bt.kind === "steinwaechter" || bt.kind === "tiefenw") ? 0.15 + (1 - nf) * 0.15 : 0.45 + (1 - nf) * 0.2;
+    let p = (bt.kind === "nazgul" || bt.kind === "hexe" || bt.kind === "troll" || bt.kind === "gollum" || bt.kind === "steinwaechter" || bt.kind === "tiefenw" || bt.kind === "wolfsrudel") ? 0.15 + (1 - nf) * 0.15 : 0.45 + (1 - nf) * 0.2;
     if (g.rng() < p){
       res.fled = true; bt.endFled = true;
       res.lines.push("Entkommen! Ihr rennt, was die Beine hergeben.");
@@ -981,6 +988,45 @@ function buildWorldMesh(){
   const wh = tileHAt(124, 71);
   txCone(GT.bark, 123.2, wh, 70.3, 0.45, 0.7, [0.16, 0.14, 0.13], 5);
   txCone(GT.bark, 125.1, wh, 71.8, 0.38, 0.6, [0.19, 0.16, 0.15], 5);
+  /* V24: Auenland gemuetlich - 3 Hobbit-Huegel (Smials) mit Zaun und Kamin */
+  const SM24 = [[13, 46], [33, 34], [16, 57]];
+  for (const s24 of SM24){
+    const h24 = tileHAt(s24[0], s24[1]);
+    txCone(GT.grass, s24[0] + 0.5, h24, s24[1] + 0.5, 1.1, 0.68, [0.93, 1.0, 0.93], 8);
+    txBox(GT.wood, s24[0] + 0.5, h24 - 0.05, s24[1] + 1.35, 0.32, 0.5, 0.1, [0.45, 0.3, 0.18]);
+    txBox(GT.stone, s24[0] + 1.1, h24 + 0.3, s24[1] + 0.6, 0.15, 0.45, 0.15, [0.5, 0.5, 0.52]);
+    txCone(GT.ivory, s24[0] + 1.1, h24 + 0.95, s24[1] + 0.6, 0.14, 0.5, [0.92, 0.92, 0.95], 5);
+    txBox(GT.blossom, s24[0] - 1.3, h24, s24[1] + 0.6, 0.34, 0.26, 0.34, [1, 0.8, 0.88]);
+    txBox(GT.blossom, s24[0] + 2.0, h24, s24[1] - 0.7, 0.28, 0.2, 0.28, [1, 0.75, 0.82]);
+    for (let fpi = 0; fpi < 5; fpi++){
+      txBox(GT.wood, s24[0] - 1.6 + fpi * 0.8, h24, s24[1] - 1.5, 0.08, 0.42, 0.08, [0.9, 0.75, 0.5]);
+      txBox(GT.wood, s24[0] - 1.6 + fpi * 0.8, h24 + 0.36, s24[1] - 1.5, 0.7, 0.06, 0.06, [0.9, 0.75, 0.5]);
+    }
+  }
+  /* V24: 2 Bauernhoefe mit Strohdach und Feldern */
+  const FARM24 = [[44, 30], [10, 52]];
+  for (const f24 of FARM24){
+    const fh24 = tileHAt(f24[0], f24[1]);
+    txBox(GT.plaster, f24[0], fh24, f24[1], 0.85, 0.45, 0.65, [1, 0.98, 0.92]);
+    txRoof(GT.thatch, f24[0], fh24 + 0.45, f24[1], 1.0, 0.34, 0.8, [1, 0.96, 0.82]);
+    txBox(GT.stone, f24[0] + 0.55, fh24 + 0.4, f24[1] + 0.4, 0.1, 0.4, 0.1, [0.5, 0.5, 0.52]);
+    txCone(GT.ivory, f24[0] + 0.55, fh24 + 0.95, f24[1] + 0.4, 0.12, 0.45, [0.92, 0.92, 0.95], 5);
+    for (let fri = 0; fri < 3; fri++){
+      txBox(GT.gold, f24[0] - 1.9 + fri * 1.1, fh24 + 0.04, f24[1] + 2.3, 0.55, 0.05, 2.4, [0.95, 0.85, 0.45]);
+      txBox(GT.grass, f24[0] - 1.35 + fri * 1.1, fh24 + 0.035, f24[1] + 2.3, 0.55, 0.05, 2.4, [0.72, 0.98, 0.55]);
+    }
+    txBox(GT.wood, f24[0] - 2.2, fh24, f24[1] + 1.4, 0.1, 0.5, 0.1, [0.9, 0.75, 0.5]);
+  }
+  /* V24: Wolfs-Hoehle im Norden des Auenlands (Quest-Ort) */
+  const wbh24 = tileHAt(40, 10);
+  txBox(GT.stone, 39.3, wbh24, 9.4, 0.5, 0.75, 0.4, [0.34, 0.33, 0.38]);
+  txBox(GT.stone, 40.8, wbh24, 9.4, 0.5, 0.6, 0.4, [0.3, 0.29, 0.34]);
+  txBox(GT.wood, 40, wbh24, 11.1, 0.8, 0.5, 0.12, [0.07, 0.06, 0.08]);
+  txBox(GT.stone, 36.4, tileHAt(36, 9), 9.1, 0.34, 0.45, 0.3, [0.36, 0.35, 0.4]);
+  /* V24: Eber-Lichtung im Auenwald (Quest-Ort) */
+  const bh24 = tileHAt(27, 19);
+  txCone(GT.bark, 26.3, bh24, 18.4, 0.4, 0.55, [0.24, 0.2, 0.16], 5);
+  txCone(GT.bark, 27.9, bh24, 19.7, 0.34, 0.45, [0.28, 0.24, 0.18], 5);
   /* Bruchtal: 3 goldgedeckte Türme + Wasserfall */
   const eh = TILE_H.elf;
   for (const tdx of [-1.3, 0, 1.3]){
@@ -1079,6 +1125,7 @@ function makeTex(name, w, h, painter){
 }
 function buildSprites(){
   for (const id of ["frodo", "sam", "merry", "pippin", "aragorn", "gandalf", "rider", "wolf"]) makeTexFromImg(id, SPRITE_B64[id]);
+  texSprites.wolfsrudel = texSprites.wolf; /* V24: Rudelfuehrer nutzt das Wolf-Bild */
   makeTex("bubble", 32, 40, function(x){
     x.fillStyle = "rgba(255,202,77,0.35)";
     x.beginPath(); x.arc(16, 16, 14, 0, 7); x.fill();
@@ -1318,6 +1365,30 @@ function buildSprites(){
     g.addColorStop(1, "rgba(255,200,60,0)");
     x.fillStyle = g;
     x.beginPath(); x.arc(8, 8, 7, 0, 7); x.fill();
+  });
+  makeTex("eber", 64, 48, function(x){
+    x.fillStyle = "#5d4126";
+    x.beginPath(); x.ellipse(28, 27, 19, 11, 0, 0, 7); x.fill();
+    x.fillStyle = "#6b4c2d";
+    x.beginPath(); x.ellipse(28, 22, 16, 7, 0, 0, 7); x.fill();
+    x.fillStyle = "#3a2a1a";
+    x.beginPath(); x.moveTo(14, 18); x.lineTo(11, 11); x.lineTo(19, 15); x.closePath(); x.fill();
+    x.beginPath(); x.moveTo(20, 17); x.lineTo(18, 10); x.lineTo(24, 14); x.closePath(); x.fill();
+    x.fillStyle = "#503821";
+    x.beginPath(); x.ellipse(47, 25, 9, 8, 0, 0, 7); x.fill();
+    x.fillStyle = "#2e2015";
+    x.beginPath(); x.ellipse(56, 29, 4, 3.2, 0, 0, 7); x.fill();
+    x.fillStyle = "#1a120a";
+    x.beginPath(); x.arc(49, 22, 1.6, 0, 7); x.fill();
+    x.fillStyle = "#f2e8d4";
+    x.beginPath(); x.moveTo(57, 30); x.lineTo(62, 27); x.lineTo(58, 33); x.closePath(); x.fill();
+    x.beginPath(); x.moveTo(59, 31); x.lineTo(63, 30); x.lineTo(59, 35); x.closePath(); x.fill();
+    x.fillStyle = "#3a2a1a";
+    x.fillRect(14, 36, 4, 9); x.fillRect(23, 37, 4, 8); x.fillRect(33, 37, 4, 8); x.fillRect(42, 36, 4, 9);
+    x.fillStyle = "#241811";
+    x.fillRect(13, 43, 6, 3); x.fillRect(41, 43, 6, 3);
+    x.fillStyle = "#4a341f";
+    x.beginPath(); x.moveTo(9, 26); x.quadraticCurveTo(4, 22, 5, 18); x.lineTo(8, 20); x.quadraticCurveTo(7, 23, 11, 25); x.closePath(); x.fill();
   });
   makeTex("shadow", 48, 48, function(x){
     const g = x.createRadialGradient(24, 24, 2, 24, 24, 22);
@@ -1833,9 +1904,9 @@ function render3D(cv, g, dt, nowSec){
     if (g.quests[i].done || g.quests[i].cool > 0) continue;
     if (!fogAt(q.x, q.y)) continue;
     const bob = q.kind === "weide" ? 0 : Math.sin(g.t * 1.7 + i * 1.3) * 0.06;
-    const hgt = q.kind === "weide" ? 2.4 : q.kind === "barrow" ? 1.4 : q.kind === "troll" ? 2.6 : q.kind === "ork" ? 1.7 : q.kind === "gollum" ? 1.45 : q.kind === "spinne" ? 1.15 : q.kind === "steinwaechter" ? 2.7 : q.kind === "tiefenw" ? 1.5 : q.kind === "schattenwurm" ? 1.9 : 2.0;
+    const hgt = q.kind === "weide" ? 2.4 : q.kind === "barrow" ? 1.4 : q.kind === "troll" ? 2.6 : q.kind === "ork" ? 1.7 : q.kind === "gollum" ? 1.45 : q.kind === "spinne" ? 1.15 : q.kind === "steinwaechter" ? 2.7 : q.kind === "tiefenw" ? 1.5 : q.kind === "schattenwurm" ? 1.9 : q.kind === "wolfsrudel" ? 1.5 : q.kind === "eber" ? 1.15 : 2.0;
     drawShadow(q.x, q.y, hgt * 0.5, 0.4);
-    drawThick(q.kind, [q.x, tileHAt(q.x, q.y) + hgt / 2 + bob, q.y], q.kind === "spinne" ? 1.5 : q.kind === "tiefenw" ? 1.9 : hgt * 0.75, hgt, 1, 0);
+    drawThick(q.kind, [q.x, tileHAt(q.x, q.y) + hgt / 2 + bob, q.y], q.kind === "spinne" ? 1.5 : q.kind === "tiefenw" ? 1.9 : q.kind === "eber" ? 1.55 : hgt * 0.75, hgt, 1, 0);
   }
   /* V20: Haendler in Archet (steht am Marktstand) */
   if (fogAt(MERCHANT.x, MERCHANT.y)){
@@ -1859,6 +1930,9 @@ function render3D(cv, g, dt, nowSec){
     drawSpritePass("glow", [fx, fh + 0.9, fz], 4.6, 4.6, 0.75 * nf, true);
     if (fogAt(INN.x, INN.y)) drawSpritePass("glow", [INN.x, tileHAt(INN.x, INN.y) + 1.0, INN.y], 2.6, 2.6, 0.55 * nf, true);
     if (fogAt(6.5, 40.5)) drawSpritePass("glow", [6.5, TILE_H.house + 0.9, 40.5], 2.2, 2.2, 0.5 * nf, true);
+    for (const gp of [[13, 46], [33, 34], [16, 57], [44, 30], [10, 52]]){
+      if (fogAt(gp[0], gp[1])) drawSpritePass("glow", [gp[0], tileHAt(gp[0], gp[1]) + 0.9, gp[1]], 2.0, 2.0, 0.45 * nf, true);
+    }
     if (fogAt(183, 97)) drawSpritePass("glow", [183, TILE_H.elf + 1.0, 97], 3.0, 3.0, 0.5 + 0.2 * Math.sin(g.t * 1.6), true);
     if (fogAt(78, 58)) drawSpritePass("rglow", [78, tileHAt(78, 58) + 4.4, 58], 6.0, 6.0, 0.4 + 0.22 * Math.sin(g.t * 1.1), true);
     if (fogAt(60, 60)) drawSpritePass("glow", [60, tileHAt(60, 60) + 0.85, 60], 2.2, 2.2, 0.35 + 0.15 * Math.sin(g.t * 2.3), true);
@@ -2369,7 +2443,7 @@ function showEnd(won){
     t.textContent = "🏆 Bruchtal erreicht!";
     x.innerHTML = "Die Gemeinschaft ist vereint! Im Tal schließen sich Legolas, Gimli und Boromir an. " +
       "Dabei: " + alive + ". Andúril-Bruchstücke: " + G.frags + "/3. Quests: " +
-      G.quests.filter(function(q){ return q.done; }).length + "/11 erledigt · " + IC.coin + " " + G.gold + " Münzen gesammelt.";
+      G.quests.filter(function(q){ return q.done; }).length + "/13 erledigt · " + IC.coin + " " + G.gold + " Münzen gesammelt.";
   } else {
     t.textContent = "💀 Der Ring ist verloren";
     x.textContent = "Frodo ist gefallen. Die Schwarzen Reiter haben den Einen Ring. Versuche es erneut - raste im Gasthof und meide die Nacht!";
@@ -2392,7 +2466,7 @@ function updHUD(){
   const alive = G.heroes.filter(h => !h.dead);
   $("partyRow").innerHTML = alive.map(h => { const t = PTOK[h.id]; return t ? '<span class="ptok" style="background:' + t[1] + '">' + t[0] + "</span>" : ""; }).join("");
   const qdone = G.quests.filter(function(q){ return q.done; }).length;
-  $("infoRow").innerHTML = IC.star + " Andúril " + G.frags + "/3 · " + IC.users + " " + alive.length + "/6 · " + IC.trophy + " " + qdone + "/11 · " + IC.coin + " " + G.gold + (G.inv.cloak ? " · " + IC.cloak : "");
+  $("infoRow").innerHTML = IC.star + " Andúril " + G.frags + "/3 · " + IC.users + " " + alive.length + "/6 · " + IC.trophy + " " + qdone + "/13 · " + IC.coin + " " + G.gold + (G.inv.cloak ? " · " + IC.cloak : "");
   const nf = nightF(G.t);
   $("dayLbl").innerHTML = nf > 0.5 ? IC.moon + " Nacht" : nf > 0.1 ? IC.dusk + " Abend" : IC.sun + " Tag";
   const wf = weatherAt(G.t);
