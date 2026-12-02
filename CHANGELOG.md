@@ -74,3 +74,6 @@ Erste Grafik-Verbesserung nach Rückmeldung.
 
 ## V1 · Etappe 1 (29.11.2026)
 Grundspiel: Reise vom Auenland nach Bruchtal, Gefährten sammeln, Schwarze Reiter.
+
+## V25d – Kein Kreis mehr unter den Figuren (02.12.2026)
+Wichtige Erkenntnis: Der Nutzer sah die ganze Zeit die ALTE V25-Version, weil das iPhone den Safari-Cache nicht erneuerte. Die alte V25 hatte unter jeder Figur eine große gefüllte, additiv glühende Scheibe, die auf dem Handy blass-bläulich wirkte ("Frodo steht im Blauen"). Die Reparaturen V25b/V25c erreichten das Gerät nie. V25d: Sockel-Ring unter Held, Rekruten, Reitern und Wölfen komplett entfernt (bleibt nur klein unter Quest-Zielen und am Händler), Siegel auf V25d hochgezogen, damit die geladene Version sichtbar ist. Empfohlen: Seite mit neuem Link-Parameter (?v25d) laden, Safari-Tab vorher ganz schließen.

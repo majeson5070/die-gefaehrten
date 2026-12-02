@@ -154,7 +154,7 @@ chk("Alle 8 Sprite-Texturen geladen", SPRITE_ORDER.every(n => sandbox.texSprites
 chk("Alle 34 Boden-/Bau-/Wasser-Texturen geladen (moor nutzt das Wald-Bild, Hoehle das Fels-Bild, Dorf das Bree-Bild)", sandbox.TERRAIN_KEYS.every(k => sandbox.texGround[k]) && sandbox.TERRAIN_KEYS.length === 34);
 chk("Err-Box leer nach Start", true); noErr("Err-Box");
 chk("Intro zeigt zuerst (started=false)", sandbox.started === false);
-chk("Siegel V25 im HUD", reg.seal._tc === "GEFÄHRTEN · STAND 02.12.2026 · V25 · BRETTSPIEL");
+chk("Siegel V25d im HUD", reg.seal._tc === "GEFÄHRTEN · STAND 02.12.2026 · V25d · BRETTSPIEL");
 chk("Keine unbekannten GL-Aufrufe", M.unknown.length === 0);
 
 /* Erster Frame */
@@ -973,7 +973,7 @@ let lidB = 0; for (const d of M.draws) if (d.buf === sandbox.bufFog) lidB = Math
 chk("V21 Nebel-Deckel: schrumpft bei Erkundung", lidA > 160000 && lidB < lidA);
 
 /* ---- V22: KLARE SICHT (SVG-Icons, Minimap, Vielfalt, Dunst, Figuren) ---- */
-chk("V22-V25 Siegel 3x im Spiel", (md.match(/GEFÄHRTEN · STAND 02\.12\.2026 · V25 · BRETTSPIEL/g) || []).length === 3);
+chk("V22-V25d Siegel 3x im Spiel", (md.match(/GEFÄHRTEN · STAND 02\.12\.2026 · V25d · BRETTSPIEL/g) || []).length === 3);
 chk("V22: Icon-Bibliothek vorhanden", md.indexOf("var IC = {};") > 0 && md.indexOf("function initIcons()") > 0);
 chk("V22: Richtungsknöpfe als SVG", md.indexOf('data-ic="chevU"') > 0 && md.indexOf('data-ic="chevR"') > 0);
 chk("V22: Partei als Farb-Token", reg.partyRow._html.indexOf("ptok") >= 0 && reg.partyRow._html.indexOf(">F<") >= 0);
@@ -989,7 +989,7 @@ chk("V22: Intro-Liste nutzt SVG-Icons", md.indexOf('data-ic="pinch"') > 0 && md.
 
 
 /* ---- V23: Feldzug III + Performance + Gluehwuermchen ---- */
-chk("V25 Siegel 3x im Spiel", (md.match(/GEFÄHRTEN · STAND 02\.12\.2026 · V25 · BRETTSPIEL/g) || []).length === 3);
+chk("V25d Siegel 3x im Spiel", (md.match(/GEFÄHRTEN · STAND 02\.12\.2026 · V25d · BRETTSPIEL/g) || []).length === 3);
 chk("V23: 3 neue Gegner-Sprites + Gluehwuermchen geladen", !!sandbox.texSprites.steinwaechter && !!sandbox.texSprites.tiefenw && !!sandbox.texSprites.schattenwurm && !!sandbox.texSprites.fly);
 chk("V23+V24: 13 Quests im Spiel", sandbox.G.quests.length === 13);
 chk("V23 Frustum: Sektoren angelegt + Funktion vorhanden", sandbox.groundBufs.grass.sec.length > 10 && typeof sandbox.updateSecVis === "function" && typeof sandbox.frustumPlanes === "function");
@@ -1049,9 +1049,11 @@ chk("V25c: Tages-Himmel weiches Blau", md.indexOf("const fogDay = [0.79, 0.87, 0
 chk("V25b: Tageslicht frisch, kein Neon", md.indexOf("* SEA.tint[1] * 1.04") > 0 && md.indexOf("* SEA.tint[0] * 0.97") > 0 && md.indexOf("* SEA.tint[1] * 1.10") < 0);
 chk("V25c: Wasser naturgruen statt cyan-blau", md.indexOf("gl.uniform3f(pWater.u.uAmb, amb[0] * 1.12, amb[1] * 1.26, amb[2] * 1.06)") > 0);
 chk("V25: Sockel-Ring-Textur geladen", !!sandbox.texSprites.kring);
-chk("V25: Sockel-Ring unter Frodo gezeichnet", M.draws.some(d => d.tex === sandbox.texSprites.kring.t && d.count === 6));
-chk("V25b: Sockel-Ring pulsiert sanft", (md.match(/0\.6 \+ 0\.2 \* Math\.sin\(g\.t \* 3/g) || []).length === 6);
-chk("V25: Ring an allen Figuren-Typen (6 Mal-Code)", (md.match(/drawFlatPass\("kring"/g) || []).length === 6);
+chk("V25d: KEIN Ring mehr unter dem Held", md.indexOf('drawFlatPass("kring", [wx,') < 0);
+chk("V25b/d: Sockel-Ring pulsiert sanft (2x)", (md.match(/0\.6 \+ 0\.2 \* Math\.sin\(g\.t \* 3/g) || []).length === 2);
+chk("V25d: Ring nur an Quest + Haendler (2 Mal-Code)", (md.match(/drawFlatPass\("kring"/g) || []).length === 2);
+chk("V25d: Ringe unter Rekruten/Reitern/Woelfen entfernt", md.indexOf('drawFlatPass("kring", [r.x') < 0 && md.indexOf('drawFlatPass("kring", [wf.x') < 0);
+chk("V25d: Ring bleibt an Quest-Zielen + Haendler", md.indexOf('drawFlatPass("kring", [q.x') > 0 && md.indexOf('drawFlatPass("kring", [MERCHANT.x') > 0);
 chk("V25: UI-Hintergrund cremeweiß", md.indexOf("background:#fff6df") > 0);
 chk("V25: Shop- + Intro-Karte weiß mit Rahmen", (md.match(/background:#ffffff;\n {4}border:2px solid #3a4a58;/g) || []).length === 2);
 chk("V25: Panel-Karte direkt (CSS-Zeile)", md.indexOf("background:#ffffff; border:2px solid #3a4a58;") > 0);
@@ -1064,7 +1066,7 @@ chk("V25: Alte dunkle Karten-Optik ENTFERNT", md.indexOf("linear-gradient(180deg
 chk("V25: Kein Blur-Panels mehr", md.indexOf("backdrop-filter:blur(10px)") < 0);
 
 chk("V25b: Ring HOHL (transparente Mitte)", md.indexOf('g.addColorStop(0, "rgba(255,205,90,0)")') > 0);
-chk("V25b: Ring normal geblendet (6x nicht additiv)", (md.match(/drawFlatPass\("kring"[^;]*, false\);/g) || []).length === 6 && (md.match(/drawFlatPass\("kring"[^;]*, true\);/g) || []).length === 0);
+chk("V25b/d: Ring normal geblendet (2x nicht additiv)", (md.match(/drawFlatPass\("kring"[^;]*, false\);/g) || []).length === 2 && (md.match(/drawFlatPass\("kring"[^;]*, true\);/g) || []).length === 0);
 chk("V25b: Hinweis ueber dem Steuerkreuz", md.indexOf("#hint{ position:absolute; bottom:190px") > 0);
 chk("V25b: Hinweis bei Gespraechen versteckt", md.indexOf('hint.style.visibility = (G.talkNpc && started && !G.over) ? "hidden" : "visible";') > 0);
 
