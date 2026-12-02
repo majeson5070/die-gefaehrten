@@ -130,7 +130,7 @@
 <button id="btnMeal"><i data-ic="meal"></i> ×0</button>
 <button id="btnEli"><i data-ic="vial"></i> ×0</button>
 <div id="hint">Sammle deine Weggefährten ein und reise nach Osten nach Bruchtal</div>
-<div id="seal">GEFÄHRTEN · STAND 02.12.2026 · V25 · BRETTSPIEL</div>
+<div id="seal">GEFÄHRTEN · STAND 02.12.2026 · V25d · BRETTSPIEL</div>
 <div id="dialog">
   <div id="dlgName"></div>
   <div id="dlgTxt"></div>
@@ -182,7 +182,7 @@
     <p style="font-size:13px; opacity:0.75;">Ziel: Bruchtal im Osten erreichen, ehe Frodo fällt.</p>
     <button class="start" id="bStart"><i data-ic="ring"></i> Neue Reise beginnen</button>
     <button class="start" id="bCont" style="display:none; margin-top:8px;"><i data-ic="save"></i> Gespeicherte Reise fortsetzen</button>
-    <div class="verline">GEFÄHRTEN · STAND 02.12.2026 · V25 · BRETTSPIEL · inoffizielle Fan-Hommage an The Lord of the Rings, Vol. I (1990)</div>
+    <div class="verline">GEFÄHRTEN · STAND 02.12.2026 · V25d · BRETTSPIEL · inoffizielle Fan-Hommage an The Lord of the Rings, Vol. I (1990)</div>
   </div>
 </div>
 <div class="overlay" id="end" style="display:none;">
@@ -190,7 +190,7 @@
     <h1 id="endTitle" style="font-size:26px;"></h1>
     <p id="endText"></p>
     <button class="start" id="bAgain"><i data-ic="redo"></i> Neue Reise</button>
-    <div class="verline">GEFÄHRTEN · STAND 02.12.2026 · V25 · BRETTSPIEL</div>
+    <div class="verline">GEFÄHRTEN · STAND 02.12.2026 · V25d · BRETTSPIEL</div>
   </div>
 </div>
 <script>
@@ -1883,7 +1883,7 @@ function render3D(cv, g, dt, nowSec){
     const bob = moving ? Math.abs(Math.sin(ph)) * 0.07 : Math.sin(g.t * 2 + i) * 0.02;
     const tilt = moving ? Math.sin(ph) * 0.10 : 0;
     const sway = moving ? Math.sin(ph) * 0.05 : 0;
-    drawFlatPass("kring", [wx, tileHAt(wx, wz) + 0.045, wz], 1.35, 1.35, 0.6 + 0.2 * Math.sin(g.t * 3 + i), false);
+    /* V25d: kein Sockel-Ring mehr unter dem Held */
     drawShadow(wx, wz, 1.2, 0.5);
     drawThick(alive[i].id, [wx + camRight[0] * sway, tileHAt(wx, wz) + bob, wz + camRight[2] * sway], 1.5 * asp, 1.5, 1, tilt);
   }
@@ -1892,7 +1892,7 @@ function render3D(cv, g, dt, nowSec){
     if (g.joined[r.id]) continue;
     if (!fogAt(r.x, r.y)) continue;
     const aspR = SPRITE_ASP[r.id] || 0.72;
-    drawFlatPass("kring", [r.x, tileHAt(r.x, r.y) + 0.045, r.y], 1.35, 1.35, 0.6 + 0.2 * Math.sin(g.t * 3 + r.x), false);
+    /* V25d: kein Sockel-Ring mehr unter Rekruten */
     drawShadow(r.x, r.y, 1.2, 0.48);
     drawThick(r.id, [r.x, tileHAt(r.x, r.y) + Math.sin(g.t * 2 + r.x) * 0.02, r.y], 1.5 * aspR, 1.5, 1, 0);
     drawSpritePass("bubble", [r.x, tileHAt(r.x, r.y) + 1.5, r.y], 0.5, 0.62, 0.85 + 0.15 * Math.sin(g.t * 3), false);
@@ -1902,7 +1902,7 @@ function render3D(cv, g, dt, nowSec){
     if (r.stun > 0) continue;
     if (!fogAt(r.x / TILE, r.y / TILE)) continue;
     const phR = g.t * 11 + r.x * 0.03;
-    drawFlatPass("kring", [r.x / TILE, tileHAt(r.x / TILE, r.y / TILE) + 0.045, r.y / TILE], 1.75, 1.75, 0.6 + 0.2 * Math.sin(g.t * 3), false);
+    /* V25d: kein Sockel-Ring mehr unter Reitern */
     drawShadow(r.x / TILE, r.y / TILE, 1.8, 0.54);
     drawThick("rider", [r.x / TILE, tileHAt(r.x / TILE, r.y / TILE) + Math.abs(Math.sin(phR)) * 0.10, r.y / TILE], 2.0 * SPRITE_ASP.rider, 2.0, 1, Math.sin(phR) * 0.06);
   }
@@ -1910,7 +1910,7 @@ function render3D(cv, g, dt, nowSec){
     if (!fogAt(wf.x / TILE, wf.y / TILE)) continue;
     const phW = g.t * 13 + wf.x * 0.04;
     const stretch = 1 + 0.06 * Math.sin(phW);
-    drawFlatPass("kring", [wf.x / TILE, tileHAt(wf.x / TILE, wf.y / TILE) + 0.045, wf.y / TILE], 1.1, 1.1, 0.6 + 0.2 * Math.sin(g.t * 3), false);
+    /* V25d: kein Sockel-Ring mehr unter Woelfen */
     drawShadow(wf.x / TILE, wf.y / TILE, 1.0, 0.5);
     drawThick("wolf", [wf.x / TILE, tileHAt(wf.x / TILE, wf.y / TILE) + Math.abs(Math.sin(phW)) * 0.06, wf.y / TILE], 1.15 * SPRITE_ASP.wolf * stretch, 1.15, 1, Math.sin(phW) * 0.05);
   }
