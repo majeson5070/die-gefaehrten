@@ -149,12 +149,12 @@ const lastTexDraw = name => M.draws.filter(d => d.tex === sandbox.texSprites[nam
 
 chk("main() laeuft ohne Fehler (G gesetzt)", sandbox.G !== null && sandbox.G !== undefined);
 chk("42 KI-Bilder angefordert (8 Figuren + 34 Boden/Bau/Wasser)", M.imgCount === 42);
-chk("42 Texturen aus Bildern + 23 aus Canvas (18 alt + steinwaechter/tiefenw/schattenwurm/fly/eber)", M.imageTex === 42 && M.canvasTex === 23);
+chk("42 Texturen aus Bildern + 24 aus Canvas (18 alt + V23/V24-Neu + kring)", M.imageTex === 42 && M.canvasTex === 24);
 chk("Alle 8 Sprite-Texturen geladen", SPRITE_ORDER.every(n => sandbox.texSprites[n] && sandbox.texSprites[n].t));
 chk("Alle 34 Boden-/Bau-/Wasser-Texturen geladen (moor nutzt das Wald-Bild, Hoehle das Fels-Bild, Dorf das Bree-Bild)", sandbox.TERRAIN_KEYS.every(k => sandbox.texGround[k]) && sandbox.TERRAIN_KEYS.length === 34);
 chk("Err-Box leer nach Start", true); noErr("Err-Box");
 chk("Intro zeigt zuerst (started=false)", sandbox.started === false);
-chk("Siegel V24 im HUD", reg.seal._tc === "GEFÄHRTEN · STAND 01.12.2026 · V24 · AUENLAND");
+chk("Siegel V25 im HUD", reg.seal._tc === "GEFÄHRTEN · STAND 02.12.2026 · V25 · BRETTSPIEL");
 chk("Keine unbekannten GL-Aufrufe", M.unknown.length === 0);
 
 /* Erster Frame */
@@ -973,7 +973,7 @@ let lidB = 0; for (const d of M.draws) if (d.buf === sandbox.bufFog) lidB = Math
 chk("V21 Nebel-Deckel: schrumpft bei Erkundung", lidA > 160000 && lidB < lidA);
 
 /* ---- V22: KLARE SICHT (SVG-Icons, Minimap, Vielfalt, Dunst, Figuren) ---- */
-chk("V22-V24 Siegel 3x im Spiel", (md.match(/GEFÄHRTEN · STAND 01\.12\.2026 · V24 · AUENLAND/g) || []).length === 3);
+chk("V22-V25 Siegel 3x im Spiel", (md.match(/GEFÄHRTEN · STAND 02\.12\.2026 · V25 · BRETTSPIEL/g) || []).length === 3);
 chk("V22: Icon-Bibliothek vorhanden", md.indexOf("var IC = {};") > 0 && md.indexOf("function initIcons()") > 0);
 chk("V22: Richtungsknöpfe als SVG", md.indexOf('data-ic="chevU"') > 0 && md.indexOf('data-ic="chevR"') > 0);
 chk("V22: Partei als Farb-Token", reg.partyRow._html.indexOf("ptok") >= 0 && reg.partyRow._html.indexOf(">F<") >= 0);
@@ -989,7 +989,7 @@ chk("V22: Intro-Liste nutzt SVG-Icons", md.indexOf('data-ic="pinch"') > 0 && md.
 
 
 /* ---- V23: Feldzug III + Performance + Gluehwuermchen ---- */
-chk("V24 Siegel 3x im Spiel", (md.match(/GEFÄHRTEN · STAND 01\.12\.2026 · V24 · AUENLAND/g) || []).length === 3);
+chk("V25 Siegel 3x im Spiel", (md.match(/GEFÄHRTEN · STAND 02\.12\.2026 · V25 · BRETTSPIEL/g) || []).length === 3);
 chk("V23: 3 neue Gegner-Sprites + Gluehwuermchen geladen", !!sandbox.texSprites.steinwaechter && !!sandbox.texSprites.tiefenw && !!sandbox.texSprites.schattenwurm && !!sandbox.texSprites.fly);
 chk("V23+V24: 13 Quests im Spiel", sandbox.G.quests.length === 13);
 chk("V23 Frustum: Sektoren angelegt + Funktion vorhanden", sandbox.groundBufs.grass.sec.length > 10 && typeof sandbox.updateSecVis === "function" && typeof sandbox.frustumPlanes === "function");
@@ -1043,7 +1043,28 @@ chk("V24: Eber-Baeume im Borke-Mesh", (() => { const gd = sandbox.groundBufs.bar
   return false;
 })());
 
+
+/* ---- V25: BRETTSPIEL-Stil B (Welt + Bedienfläche) ---- */
+chk("V25: Hellerer Tages-Himmel (B-Sky)", md.indexOf("const fogDay = [0.75, 0.89, 0.96]") > 0);
+chk("V25: Frisches Gruen-Tageslicht (B-Tint)", md.indexOf("* SEA.tint[1] * 1.10") > 0 && md.indexOf("* SEA.tint[0] * 0.94") > 0);
+chk("V25: Wasser blau-glitzernd", md.indexOf("gl.uniform3f(pWater.u.uAmb, amb[0] * 0.92, amb[1] * 1.02, amb[2] * 1.10)") > 0);
+chk("V25: Sockel-Ring-Textur geladen", !!sandbox.texSprites.kring);
+chk("V25: Sockel-Ring unter Frodo gezeichnet", M.draws.some(d => d.tex === sandbox.texSprites.kring.t && d.count === 6));
+chk("V25: Sockel-Ring pulsiert (Sinus)", (md.match(/0\.55 \+ 0\.25 \* Math\.sin\(g\.t \* 3/g) || []).length >= 6);
+chk("V25: Ring an allen Figuren-Typen (6 Mal-Code)", (md.match(/drawFlatPass\("kring"/g) || []).length === 6);
+chk("V25: UI-Hintergrund cremeweiß", md.indexOf("background:#fff6df") > 0);
+chk("V25: Shop- + Intro-Karte weiß mit Rahmen", (md.match(/background:#ffffff;\n {4}border:2px solid #3a4a58;/g) || []).length === 2);
+chk("V25: Panel-Karte direkt (CSS-Zeile)", md.indexOf("background:#ffffff; border:2px solid #3a4a58;") > 0);
+chk("V25: Orange Knoepfe (Start/Rasten/Kaufen)", (md.match(/linear-gradient\(180deg,#ffb62e,#f08a10\)/g) || []).length >= 3);
+chk("V25: Blauer Shop-Knopf", md.indexOf("linear-gradient(180deg,#57c1ff,#2e8ad6)") > 0);
+chk("V25: Gruene Trank-Knoepfe", md.indexOf("linear-gradient(180deg,#6ee86a,#38b043)") > 0);
+chk("V25: HP-Balken gruen", md.indexOf("linear-gradient(90deg,#4ec02e,#a2e86a)") > 0);
+chk("V25: Kampf-Karte hell mit rotem Rahmen", md.indexOf("border:2px solid rgba(216,56,46,0.45);") > 0);
+chk("V25: Alte dunkle Karten-Optik ENTFERNT", md.indexOf("linear-gradient(180deg,#1b2338,#141a2c)") < 0 && md.indexOf("background:rgba(15,19,32,0.72)") < 0);
+chk("V25: Kein Blur-Panels mehr", md.indexOf("backdrop-filter:blur(10px)") < 0);
+
 noErr("Err-Box nach V21-Checks");
+
 
 console.log(pass + "/" + total + " Checks, " + fails.length + " FAIL");
 if (fails.length){ console.error("FAILS: " + fails.join(" | ")); process.exit(1); }

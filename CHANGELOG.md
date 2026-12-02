@@ -1,5 +1,8 @@
 # Changelog
 
+## V25 · Brettspiel (02.12.2026)
+Neues Erscheinungsbild im Stil eines modernen Brettspiels: Die Bedienfläche ist jetzt hell und freundlich mit cremefarbenem Hintergrund, weißen Karten und kräftigen Rahmen; Rasten-, Shop- und Startknöpfe leuchten orange, blau und grün, der Lebenspunkte-Balken ist grün, die Kampf-Karte ist weiß mit rotem Akzent. In der Welt: hellerer Tageshimmel, frisches sattes Grün, glitzernd blaues Wasser. Unter allen Figuren pulsiert jetzt ein goldener Sockel-Ring, wie bei einer Brettspiel-Figur.
+
 ## V24 · Auenland (01.12.2026)
 Das Auenland ist gemütlicher: drei Hobbit-Hügel mit runden Türen, Kamin und Rauch, zwei Bauernhöfe mit Strohdach, Kamin und Feldern. Zwei neue Abenteuer: der Rudelführer in der Höhle im Norden und das Wildschwein im Auenwald. Insgesamt 13 Abenteuer. Nachts leuchten warme Lichter an allen neuen Häusern.
 
