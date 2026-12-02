@@ -1735,7 +1735,7 @@ function render3D(cv, g, dt, nowSec){
   if (p >= 100 && p < 120) warm = (p - 100) / 20;
   else if (p >= 145) warm = clamp(1 - (p - 145) / 15, 0, 1);
   /* Himmel-/Nebelfarbe */
-  const fogDay = [0.75, 0.89, 0.96], fogNight = [0.04, 0.06, 0.16];
+  const fogDay = [0.79, 0.87, 0.89], fogNight = [0.04, 0.06, 0.16];
   let fr = fogDay[0] + (fogNight[0] - fogDay[0]) * nf;
   let fg = fogDay[1] + (fogNight[1] - fogDay[1]) * nf;
   let fb = fogDay[2] + (fogNight[2] - fogDay[2]) * nf;
@@ -1800,7 +1800,7 @@ function render3D(cv, g, dt, nowSec){
     gl.uniform3f(pWater.u.uEye, camEye[0], camEye[1], camEye[2]);
     gl.uniform3f(pWater.u.uFogCol, fr, fg, fb);
     gl.uniform1f(pWater.u.uFogD, 0.016 + nf * 0.009);
-    gl.uniform3f(pWater.u.uAmb, amb[0] * 0.95, amb[1] * 1.08, amb[2] * 1.25);
+    gl.uniform3f(pWater.u.uAmb, amb[0] * 1.12, amb[1] * 1.26, amb[2] * 1.06);
     gl.uniform1f(pWater.u.uTime, nowSec);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
