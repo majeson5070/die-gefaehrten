@@ -1045,9 +1045,9 @@ chk("V24: Eber-Baeume im Borke-Mesh", (() => { const gd = sandbox.groundBufs.bar
 
 
 /* ---- V25: BRETTSPIEL-Stil B (Welt + Bedienfläche) ---- */
-chk("V25: Hellerer Tages-Himmel (B-Sky)", md.indexOf("const fogDay = [0.75, 0.89, 0.96]") > 0);
+chk("V25c: Tages-Himmel weiches Blau", md.indexOf("const fogDay = [0.79, 0.87, 0.89]") > 0 && md.indexOf("[0.75, 0.89, 0.96]") < 0);
 chk("V25b: Tageslicht frisch, kein Neon", md.indexOf("* SEA.tint[1] * 1.04") > 0 && md.indexOf("* SEA.tint[0] * 0.97") > 0 && md.indexOf("* SEA.tint[1] * 1.10") < 0);
-chk("V25b: Wasser sichtbar heller", md.indexOf("gl.uniform3f(pWater.u.uAmb, amb[0] * 0.95, amb[1] * 1.08, amb[2] * 1.25)") > 0);
+chk("V25c: Wasser naturgruen statt cyan-blau", md.indexOf("gl.uniform3f(pWater.u.uAmb, amb[0] * 1.12, amb[1] * 1.26, amb[2] * 1.06)") > 0);
 chk("V25: Sockel-Ring-Textur geladen", !!sandbox.texSprites.kring);
 chk("V25: Sockel-Ring unter Frodo gezeichnet", M.draws.some(d => d.tex === sandbox.texSprites.kring.t && d.count === 6));
 chk("V25b: Sockel-Ring pulsiert sanft", (md.match(/0\.6 \+ 0\.2 \* Math\.sin\(g\.t \* 3/g) || []).length === 6);
@@ -1067,6 +1067,8 @@ chk("V25b: Ring HOHL (transparente Mitte)", md.indexOf('g.addColorStop(0, "rgba(
 chk("V25b: Ring normal geblendet (6x nicht additiv)", (md.match(/drawFlatPass\("kring"[^;]*, false\);/g) || []).length === 6 && (md.match(/drawFlatPass\("kring"[^;]*, true\);/g) || []).length === 0);
 chk("V25b: Hinweis ueber dem Steuerkreuz", md.indexOf("#hint{ position:absolute; bottom:190px") > 0);
 chk("V25b: Hinweis bei Gespraechen versteckt", md.indexOf('hint.style.visibility = (G.talkNpc && started && !G.over) ? "hidden" : "visible";') > 0);
+
+chk("V25c: Alter Cyan-Boost entfernt", md.indexOf("amb[2] * 1.25") < 0);
 
 noErr("Err-Box nach V21-Checks");
 
