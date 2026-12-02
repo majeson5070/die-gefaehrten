@@ -1046,11 +1046,11 @@ chk("V24: Eber-Baeume im Borke-Mesh", (() => { const gd = sandbox.groundBufs.bar
 
 /* ---- V25: BRETTSPIEL-Stil B (Welt + Bedienfläche) ---- */
 chk("V25: Hellerer Tages-Himmel (B-Sky)", md.indexOf("const fogDay = [0.75, 0.89, 0.96]") > 0);
-chk("V25: Frisches Gruen-Tageslicht (B-Tint)", md.indexOf("* SEA.tint[1] * 1.10") > 0 && md.indexOf("* SEA.tint[0] * 0.94") > 0);
-chk("V25: Wasser blau-glitzernd", md.indexOf("gl.uniform3f(pWater.u.uAmb, amb[0] * 0.92, amb[1] * 1.02, amb[2] * 1.10)") > 0);
+chk("V25b: Tageslicht frisch, kein Neon", md.indexOf("* SEA.tint[1] * 1.04") > 0 && md.indexOf("* SEA.tint[0] * 0.97") > 0 && md.indexOf("* SEA.tint[1] * 1.10") < 0);
+chk("V25b: Wasser sichtbar heller", md.indexOf("gl.uniform3f(pWater.u.uAmb, amb[0] * 0.95, amb[1] * 1.08, amb[2] * 1.25)") > 0);
 chk("V25: Sockel-Ring-Textur geladen", !!sandbox.texSprites.kring);
 chk("V25: Sockel-Ring unter Frodo gezeichnet", M.draws.some(d => d.tex === sandbox.texSprites.kring.t && d.count === 6));
-chk("V25: Sockel-Ring pulsiert (Sinus)", (md.match(/0\.55 \+ 0\.25 \* Math\.sin\(g\.t \* 3/g) || []).length >= 6);
+chk("V25b: Sockel-Ring pulsiert sanft", (md.match(/0\.6 \+ 0\.2 \* Math\.sin\(g\.t \* 3/g) || []).length === 6);
 chk("V25: Ring an allen Figuren-Typen (6 Mal-Code)", (md.match(/drawFlatPass\("kring"/g) || []).length === 6);
 chk("V25: UI-Hintergrund cremeweiß", md.indexOf("background:#fff6df") > 0);
 chk("V25: Shop- + Intro-Karte weiß mit Rahmen", (md.match(/background:#ffffff;\n {4}border:2px solid #3a4a58;/g) || []).length === 2);
@@ -1062,6 +1062,11 @@ chk("V25: HP-Balken gruen", md.indexOf("linear-gradient(90deg,#4ec02e,#a2e86a)")
 chk("V25: Kampf-Karte hell mit rotem Rahmen", md.indexOf("border:2px solid rgba(216,56,46,0.45);") > 0);
 chk("V25: Alte dunkle Karten-Optik ENTFERNT", md.indexOf("linear-gradient(180deg,#1b2338,#141a2c)") < 0 && md.indexOf("background:rgba(15,19,32,0.72)") < 0);
 chk("V25: Kein Blur-Panels mehr", md.indexOf("backdrop-filter:blur(10px)") < 0);
+
+chk("V25b: Ring HOHL (transparente Mitte)", md.indexOf('g.addColorStop(0, "rgba(255,205,90,0)")') > 0);
+chk("V25b: Ring normal geblendet (6x nicht additiv)", (md.match(/drawFlatPass\("kring"[^;]*, false\);/g) || []).length === 6 && (md.match(/drawFlatPass\("kring"[^;]*, true\);/g) || []).length === 0);
+chk("V25b: Hinweis ueber dem Steuerkreuz", md.indexOf("#hint{ position:absolute; bottom:190px") > 0);
+chk("V25b: Hinweis bei Gespraechen versteckt", md.indexOf('hint.style.visibility = (G.talkNpc && started && !G.over) ? "hidden" : "visible";') > 0);
 
 noErr("Err-Box nach V21-Checks");
 
