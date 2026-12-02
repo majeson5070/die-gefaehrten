@@ -5,103 +5,103 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#141824">
+<meta name="theme-color" content="#fff6df">
 <meta name="description" content="Gefährten: Reise von Auenland nach Bruchtal. Sammle Weggefährten, kämpfe gegen Schwarze Reiter, löse Nebenquests. Fan-Rollenspiel für den Browser, offline spielbar.">
 <title>Gefährten · Rollenspiel</title>
 <style>
   *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html,body{ margin:0; padding:0; height:100%; overflow:hidden; background:#141824;
-    font-family:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif; color:#e8ecf6;
+  html,body{ margin:0; padding:0; height:100%; overflow:hidden; background:#fff6df;
+    font-family:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif; color:#26303c;
     -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; overscroll-behavior:none; }
   #cv{ position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; }
   #err{ display:none; position:fixed; top:8px; left:8px; right:8px; z-index:999;
     background:rgba(120,16,16,0.92); color:#fff; padding:8px 12px; border-radius:12px;
     font-size:13px; line-height:1.4; white-space:pre-wrap; }
-  .panel{ position:absolute; background:rgba(15,19,32,0.72); border:1px solid rgba(255,255,255,0.09);
-    border-radius:16px; box-shadow:0 8px 28px rgba(0,0,0,0.4); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+  .panel{ position:absolute; background:#ffffff; border:2px solid #3a4a58;
+    border-radius:16px; box-shadow:0 8px 22px rgba(40,60,80,0.28); }
   #hudTL{ top:10px; left:10px; padding:10px 14px; z-index:20; min-width:170px; }
   #hpRow{ display:flex; align-items:center; gap:8px; font-size:13px; font-weight:800; }
   .barTrack{ width:110px; height:12px; border-radius:999px; background:rgba(255,255,255,0.10); overflow:hidden; }
-  #hpFill{ height:100%; border-radius:999px; background:linear-gradient(90deg,#3d7bd8,#5fd2ff); transition:width 0.3s; }
+  #hpFill{ height:100%; border-radius:999px; background:linear-gradient(90deg,#4ec02e,#a2e86a); transition:width 0.3s; }
   #partyRow{ margin-top:6px; font-size:15px; letter-spacing:2px; }
   #infoRow{ margin-top:4px; font-size:12px; font-weight:700; opacity:0.85; }
   #hudTR{ top:10px; right:10px; padding:8px; z-index:20; text-align:center; }
-  #mini{ display:block; border-radius:10px; border:1px solid rgba(255,255,255,0.28); box-sizing:border-box; }
+  #mini{ display:block; border-radius:10px; border:1px solid #3a4a58; box-sizing:border-box; }
   #dayLbl{ margin-top:5px; font-size:13px; font-weight:800; }
   #wxLbl{ margin-top:2px; font-size:12px; font-weight:700; opacity:0.92; min-height:15px; }
   #szLbl{ margin-top:2px; font-size:12px; font-weight:700; opacity:0.92; min-height:15px; }
-  #bSnd{ margin-top:7px; padding:5px 12px; border:none; border-radius:10px; background:rgba(18,24,38,0.72); color:#e8ecf6; font-size:15px; font-weight:900; cursor:pointer; }
+  #bSnd{ margin-top:7px; padding:5px 12px; border:none; border-radius:10px; background:#ffffff; border:1px solid #3a4a58; color:#26303c; font-size:15px; font-weight:900; cursor:pointer; }
   #dpad{ position:absolute; bottom:14px; left:14px; z-index:20; display:grid;
     grid-template-columns:repeat(3, 52px); grid-template-rows:repeat(3, 52px); gap:5px; }
-  .dbtn{ border:none; border-radius:14px; background:rgba(28,34,54,0.8); color:#e8ecf6;
-    font-size:22px; font-weight:900; border:1px solid rgba(255,255,255,0.10); cursor:pointer; }
-  .dbtn:active, .dbtn.on{ background:rgba(255,202,77,0.85); color:#241a05; }
+  .dbtn{ border:none; border-radius:14px; background:#ffffff; color:#26303c;
+    font-size:22px; font-weight:900; border:1px solid #3a4a58; cursor:pointer; }
+  .dbtn:active, .dbtn.on{ background:linear-gradient(180deg,#ffb62e,#f08a10); color:#3a2205; }
   .sp{ visibility:hidden; }
   .ic{ width:1.05em; height:1.05em; vertical-align:-0.15em; display:inline-block; }
   .ptok{ display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:999px; font-size:11px; font-weight:900; color:#141824; margin-right:3px; box-shadow:0 2px 6px rgba(0,0,0,0.45); }
   .dbtn .ic{ width:1.2em; height:1.2em; }
   #btnRest{ position:absolute; bottom:14px; right:14px; z-index:20; display:none;
     padding:12px 18px; border:none; border-radius:14px; font-family:inherit; font-weight:900; font-size:15px;
-    background:linear-gradient(180deg,#ffca4d,#f0a818); color:#241a05; box-shadow:0 0 18px rgba(255,202,77,0.5); cursor:pointer; }
+    background:linear-gradient(180deg,#ffb62e,#f08a10); color:#3a2205; box-shadow:0 0 18px rgba(255,182,46,0.5); cursor:pointer; }
   #btnShop{ position:absolute; bottom:64px; right:14px; z-index:20; display:none;
     padding:12px 18px; border:none; border-radius:14px; font-family:inherit; font-weight:900; font-size:15px;
-    background:linear-gradient(180deg,#8fd6ff,#4aa8e0); color:#0c2233; box-shadow:0 0 18px rgba(140,214,255,0.5); cursor:pointer; }
+    background:linear-gradient(180deg,#57c1ff,#2e8ad6); color:#0c2a4a; box-shadow:0 0 18px rgba(87,193,255,0.5); cursor:pointer; }
   #btnPot, #btnMeal, #btnEli{ position:absolute; right:14px; z-index:20; display:none;
     padding:10px 14px; border:none; border-radius:14px; font-family:inherit; font-weight:900; font-size:14px;
-    background:linear-gradient(180deg,#b7f0c2,#5cc98a); color:#0d2c17; box-shadow:0 0 14px rgba(120,220,160,0.45); cursor:pointer; }
+    background:linear-gradient(180deg,#6ee86a,#38b043); color:#0d3410; box-shadow:0 0 14px rgba(110,232,106,0.45); cursor:pointer; }
   #btnPot{ bottom:114px; }
   #btnMeal{ bottom:164px; }
   #btnEli{ bottom:214px; }
   #shop{ position:absolute; inset:0; z-index:55; display:none; align-items:center; justify-content:center; }
-  #shopCard{ width:min(430px, 92%); background:linear-gradient(180deg,#1b2338,#141a2c);
-    border:1px solid rgba(140,214,255,0.35); border-radius:20px; padding:20px; box-shadow:0 20px 60px rgba(0,0,0,0.6); }
-  #shopTitle{ font-weight:900; font-size:17px; color:#8fd6ff; margin-bottom:6px; }
-  #shopGold{ font-weight:900; font-size:14px; color:#ffd873; margin-bottom:10px; }
+  #shopCard{ width:min(430px, 92%); background:#ffffff;
+    border:2px solid #3a4a58; border-radius:20px; padding:20px; box-shadow:0 20px 60px rgba(0,0,0,0.6); }
+  #shopTitle{ font-weight:900; font-size:17px; color:#2e8ad6; margin-bottom:6px; }
+  #shopGold{ font-weight:900; font-size:14px; color:#f08a10; margin-bottom:10px; }
   .shopRow{ display:flex; align-items:center; justify-content:space-between; gap:10px;
-    font-size:14px; line-height:1.45; padding:10px 0; border-top:1px solid rgba(255,255,255,0.08); }
+    font-size:14px; line-height:1.45; padding:10px 0; border-top:1px solid rgba(58,74,88,0.15); }
   .shopRow button{ padding:10px 14px; border:none; border-radius:12px; font-family:inherit; font-weight:900; font-size:14px;
-    background:linear-gradient(180deg,#ffca4d,#f0a818); color:#241a05; cursor:pointer; white-space:nowrap; }
+    background:linear-gradient(180deg,#ffb62e,#f08a10); color:#3a2205; cursor:pointer; white-space:nowrap; }
   #btnShopX{ display:block; width:100%; margin-top:12px; padding:12px; border:none; border-radius:14px;
-    font-family:inherit; font-weight:900; font-size:15px; background:rgba(255,255,255,0.10); color:#e8ecf6; cursor:pointer; }
+    font-family:inherit; font-weight:900; font-size:15px; background:#2e3a48; color:#f2f6fa; cursor:pointer; }
   #hint{ position:absolute; bottom:16px; left:50%; transform:translateX(-50%); z-index:20; font-size:14.5px; font-weight:700;
-    background:rgba(15,19,32,0.85); border:1px solid rgba(255,255,255,0.16); padding:8px 16px; border-radius:999px;
+    background:#ffffff; border:1px solid #3a4a58; padding:8px 16px; border-radius:999px;
     max-width:70%; text-align:center; transition:opacity 0.4s; }
   #seal{ position:absolute; bottom:2px; right:10px; z-index:15; font-size:10px; letter-spacing:0.08em;
-    color:rgba(232,236,246,0.5); }
+    color:rgba(38,48,60,0.55); }
   .overlay{ position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center;
-    background:rgba(10,13,24,0.75); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
-  .card{ max-width:470px; width:92%; max-height:88vh; overflow:auto; background:linear-gradient(180deg,#1b2338,#141a2c);
-    border:1px solid rgba(255,255,255,0.12); border-radius:22px; padding:26px; box-shadow:0 20px 60px rgba(0,0,0,0.55); }
+    background:rgba(58,74,88,0.45); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+  .card{ max-width:470px; width:92%; max-height:88vh; overflow:auto; background:#ffffff;
+    border:2px solid #3a4a58; border-radius:22px; padding:26px; box-shadow:0 20px 60px rgba(40,60,80,0.35); }
   .card h1{ margin:0 0 4px; font-size:30px; letter-spacing:0.04em;
-    background:linear-gradient(90deg,#ffe9a8,#ffb14d); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .card h2{ margin:0 0 12px; font-size:13px; font-weight:700; color:rgba(232,236,246,0.65); }
+    background:linear-gradient(90deg,#2e8ad6,#38b043); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card h2{ margin:0 0 12px; font-size:13px; font-weight:700; color:#6a7888; }
   .card p{ margin:8px 0; font-size:15px; line-height:1.55; }
   .card ul{ margin:8px 0; padding-left:20px; font-size:14px; line-height:1.7; }
   .card .start{ display:block; width:100%; margin-top:14px; padding:14px; font-size:17px;
-    background:linear-gradient(180deg,#ffca4d,#f0a818); color:#241a05; border:none; border-radius:14px;
-    font-weight:900; cursor:pointer; box-shadow:0 0 22px rgba(255,202,77,0.45); }
+    background:linear-gradient(180deg,#ffb62e,#f08a10); color:#3a2205; border:none; border-radius:14px;
+    font-weight:900; cursor:pointer; box-shadow:0 0 22px rgba(255,182,46,0.5); }
   .card .start:active{ transform:translateY(1px); }
   #dialog{ position:absolute; bottom:86px; left:50%; transform:translateX(-50%); z-index:40; width:min(440px, 92%);
-    background:linear-gradient(180deg,#1b2338,#141a2c); border:1px solid rgba(255,255,255,0.14);
-    border-radius:18px; padding:16px; box-shadow:0 14px 40px rgba(0,0,0,0.55); display:none; }
-  #dlgName{ font-weight:900; color:#ffd873; font-size:15px; margin-bottom:4px; }
+    background:#ffffff; border:2px solid #3a4a58;
+    border-radius:18px; padding:16px; box-shadow:0 14px 40px rgba(40,60,80,0.35); display:none; }
+  #dlgName{ font-weight:900; color:#f08a10; font-size:15px; margin-bottom:4px; }
   #dlgTxt{ font-size:14px; line-height:1.5; margin-bottom:10px; }
   #battle{ position:absolute; inset:0; z-index:50; display:none; align-items:center; justify-content:center; }
-  #bCard{ width:min(430px, 92%); background:linear-gradient(180deg,#23182a,#14101c);
-    border:1px solid rgba(255,120,80,0.35); border-radius:20px; padding:20px; box-shadow:0 20px 60px rgba(0,0,0,0.6); }
-  #bEnemyName{ font-weight:900; font-size:17px; color:#ff8a6a; margin-bottom:6px; }
-  #bEnemyBar{ width:100%; height:16px; border-radius:999px; background:rgba(255,255,255,0.08); overflow:hidden; margin-bottom:10px; }
-  #bEnemyFill{ height:100%; background:linear-gradient(90deg,#e04c2a,#ff8a4d); transition:width 0.25s; }
+  #bCard{ width:min(430px, 92%); background:#ffffff;
+    border:2px solid rgba(216,56,46,0.45); border-radius:20px; padding:20px; box-shadow:0 20px 60px rgba(0,0,0,0.6); }
+  #bEnemyName{ font-weight:900; font-size:17px; color:#d8382e; margin-bottom:6px; }
+  #bEnemyBar{ width:100%; height:16px; border-radius:999px; background:rgba(58,74,88,0.12); overflow:hidden; margin-bottom:10px; }
+  #bEnemyFill{ height:100%; background:linear-gradient(90deg,#ff6238,#d8382e); transition:width 0.25s; }
   #bHeroes{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
   .hchip{ padding:5px 10px; border-radius:999px; font-size:12px; font-weight:800;
-    background:rgba(95,210,255,0.14); border:1px solid rgba(95,210,255,0.4); }
-  .hchip.dead{ background:rgba(120,120,130,0.15); border-color:rgba(160,160,170,0.4); color:rgba(232,236,246,0.4); text-decoration:line-through; }
-  #bLog{ min-height:44px; font-size:13.5px; line-height:1.5; margin-bottom:12px; color:#ffd8a8; }
+    background:rgba(46,138,214,0.12); border:1px solid rgba(46,138,214,0.45); }
+  .hchip.dead{ background:rgba(120,120,130,0.15); border-color:rgba(160,160,170,0.4); color:rgba(38,48,60,0.4); text-decoration:line-through; }
+  #bLog{ min-height:44px; font-size:13.5px; line-height:1.5; margin-bottom:12px; color:#3a4a58; }
   #bBtns{ display:flex; gap:8px; }
   #bBtns button{ flex:1; padding:13px; border:none; border-radius:13px; font-family:inherit; font-weight:900; font-size:15px; cursor:pointer; }
-  #bAtk{ background:linear-gradient(180deg,#e04c2a,#b03318); color:#fff; }
-  #bFlee{ background:linear-gradient(180deg,#2c3752,#232c44); color:#e8ecf6; border:1px solid rgba(255,255,255,0.12); }
-  .verline{ margin-top:16px; font-size:10px; letter-spacing:0.08em; color:rgba(232,236,246,0.45); text-align:center; }
+  #bAtk{ background:linear-gradient(180deg,#ff6238,#d8382e); color:#fff; }
+  #bFlee{ background:background:#2e3a48; color:#f2f6fa; border:1px solid rgba(255,255,255,0.2); }
+  .verline{ margin-top:16px; font-size:10px; letter-spacing:0.08em; color:rgba(38,48,60,0.5); text-align:center; }
 </style>
 </head>
 <body>
@@ -130,7 +130,7 @@
 <button id="btnMeal"><i data-ic="meal"></i> ×0</button>
 <button id="btnEli"><i data-ic="vial"></i> ×0</button>
 <div id="hint">Sammle deine Weggefährten ein und reise nach Osten nach Bruchtal</div>
-<div id="seal">GEFÄHRTEN · STAND 01.12.2026 · V24 · AUENLAND</div>
+<div id="seal">GEFÄHRTEN · STAND 02.12.2026 · V25 · BRETTSPIEL</div>
 <div id="dialog">
   <div id="dlgName"></div>
   <div id="dlgTxt"></div>
@@ -182,7 +182,7 @@
     <p style="font-size:13px; opacity:0.75;">Ziel: Bruchtal im Osten erreichen, ehe Frodo fällt.</p>
     <button class="start" id="bStart"><i data-ic="ring"></i> Neue Reise beginnen</button>
     <button class="start" id="bCont" style="display:none; margin-top:8px;"><i data-ic="save"></i> Gespeicherte Reise fortsetzen</button>
-    <div class="verline">GEFÄHRTEN · STAND 01.12.2026 · V24 · AUENLAND · inoffizielle Fan-Hommage an The Lord of the Rings, Vol. I (1990)</div>
+    <div class="verline">GEFÄHRTEN · STAND 02.12.2026 · V25 · BRETTSPIEL · inoffizielle Fan-Hommage an The Lord of the Rings, Vol. I (1990)</div>
   </div>
 </div>
 <div class="overlay" id="end" style="display:none;">
@@ -190,7 +190,7 @@
     <h1 id="endTitle" style="font-size:26px;"></h1>
     <p id="endText"></p>
     <button class="start" id="bAgain"><i data-ic="redo"></i> Neue Reise</button>
-    <div class="verline">GEFÄHRTEN · STAND 01.12.2026 · V24 · AUENLAND</div>
+    <div class="verline">GEFÄHRTEN · STAND 02.12.2026 · V25 · BRETTSPIEL</div>
   </div>
 </div>
 <script>
@@ -1406,6 +1406,18 @@ function buildSprites(){
     x.lineWidth = 1.5;
     x.beginPath(); x.ellipse(24, 24, 10, 9, 0, 0, 7); x.stroke();
   });
+  /* V25: goldener Sockel-Ring (Stil B), pulsiert unter den Figuren */
+  makeTex("kring", 64, 64, function(x){
+    const g = x.createRadialGradient(32, 32, 19, 32, 32, 30);
+    g.addColorStop(0, "rgba(255,215,106,0)");
+    g.addColorStop(0.55, "rgba(255,215,106,0.35)");
+    g.addColorStop(0.78, "rgba(255,228,150,0.9)");
+    g.addColorStop(1, "rgba(255,215,106,0)");
+    x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+    x.strokeStyle = "rgba(255,240,190,0.95)";
+    x.lineWidth = 2.5;
+    x.beginPath(); x.ellipse(32, 32, 20, 17, 0, 0, 7); x.stroke();
+  });
 }
 
 /* ---- GLSL-Programme ---- */
@@ -1717,13 +1729,13 @@ function render3D(cv, g, dt, nowSec){
   if (p >= 100 && p < 120) warm = (p - 100) / 20;
   else if (p >= 145) warm = clamp(1 - (p - 145) / 15, 0, 1);
   /* Himmel-/Nebelfarbe */
-  const fogDay = [0.66, 0.78, 0.88], fogNight = [0.04, 0.06, 0.16];
+  const fogDay = [0.75, 0.89, 0.96], fogNight = [0.04, 0.06, 0.16];
   let fr = fogDay[0] + (fogNight[0] - fogDay[0]) * nf;
   let fg = fogDay[1] + (fogNight[1] - fogDay[1]) * nf;
   let fb = fogDay[2] + (fogNight[2] - fogDay[2]) * nf;
   fr += warm * 0.22; fg += warm * 0.05; fb -= warm * 0.10;
   const SEA = seasonAt(g.t);
-  const amb = [(1 - 0.62 * nf) * SEA.tint[0], (1 - 0.56 * nf) * SEA.tint[1], (1 - 0.28 * nf) * SEA.tint[2]];
+  const amb = [(1 - 0.62 * nf) * SEA.tint[0] * 0.94, (1 - 0.56 * nf) * SEA.tint[1] * 1.10, (1 - 0.28 * nf) * SEA.tint[2] * 0.94];
   gl.clearColor(Math.max(0, fr), Math.max(0, fg), Math.max(0, fb), 1);
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   /* Kamera folgt Frodo */
@@ -1782,7 +1794,7 @@ function render3D(cv, g, dt, nowSec){
     gl.uniform3f(pWater.u.uEye, camEye[0], camEye[1], camEye[2]);
     gl.uniform3f(pWater.u.uFogCol, fr, fg, fb);
     gl.uniform1f(pWater.u.uFogD, 0.016 + nf * 0.009);
-    gl.uniform3f(pWater.u.uAmb, amb[0], amb[1], amb[2]);
+    gl.uniform3f(pWater.u.uAmb, amb[0] * 0.92, amb[1] * 1.02, amb[2] * 1.10);
     gl.uniform1f(pWater.u.uTime, nowSec);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -1871,6 +1883,7 @@ function render3D(cv, g, dt, nowSec){
     const bob = moving ? Math.abs(Math.sin(ph)) * 0.07 : Math.sin(g.t * 2 + i) * 0.02;
     const tilt = moving ? Math.sin(ph) * 0.10 : 0;
     const sway = moving ? Math.sin(ph) * 0.05 : 0;
+    drawFlatPass("kring", [wx, tileHAt(wx, wz) + 0.045, wz], 1.35, 1.35, 0.55 + 0.25 * Math.sin(g.t * 3 + i), true);
     drawShadow(wx, wz, 1.2, 0.5);
     drawThick(alive[i].id, [wx + camRight[0] * sway, tileHAt(wx, wz) + bob, wz + camRight[2] * sway], 1.5 * asp, 1.5, 1, tilt);
   }
@@ -1879,6 +1892,7 @@ function render3D(cv, g, dt, nowSec){
     if (g.joined[r.id]) continue;
     if (!fogAt(r.x, r.y)) continue;
     const aspR = SPRITE_ASP[r.id] || 0.72;
+    drawFlatPass("kring", [r.x, tileHAt(r.x, r.y) + 0.045, r.y], 1.35, 1.35, 0.55 + 0.25 * Math.sin(g.t * 3 + r.x), true);
     drawShadow(r.x, r.y, 1.2, 0.48);
     drawThick(r.id, [r.x, tileHAt(r.x, r.y) + Math.sin(g.t * 2 + r.x) * 0.02, r.y], 1.5 * aspR, 1.5, 1, 0);
     drawSpritePass("bubble", [r.x, tileHAt(r.x, r.y) + 1.5, r.y], 0.5, 0.62, 0.85 + 0.15 * Math.sin(g.t * 3), false);
@@ -1888,6 +1902,7 @@ function render3D(cv, g, dt, nowSec){
     if (r.stun > 0) continue;
     if (!fogAt(r.x / TILE, r.y / TILE)) continue;
     const phR = g.t * 11 + r.x * 0.03;
+    drawFlatPass("kring", [r.x / TILE, tileHAt(r.x / TILE, r.y / TILE) + 0.045, r.y / TILE], 1.75, 1.75, 0.55 + 0.25 * Math.sin(g.t * 3), true);
     drawShadow(r.x / TILE, r.y / TILE, 1.8, 0.54);
     drawThick("rider", [r.x / TILE, tileHAt(r.x / TILE, r.y / TILE) + Math.abs(Math.sin(phR)) * 0.10, r.y / TILE], 2.0 * SPRITE_ASP.rider, 2.0, 1, Math.sin(phR) * 0.06);
   }
@@ -1895,6 +1910,7 @@ function render3D(cv, g, dt, nowSec){
     if (!fogAt(wf.x / TILE, wf.y / TILE)) continue;
     const phW = g.t * 13 + wf.x * 0.04;
     const stretch = 1 + 0.06 * Math.sin(phW);
+    drawFlatPass("kring", [wf.x / TILE, tileHAt(wf.x / TILE, wf.y / TILE) + 0.045, wf.y / TILE], 1.1, 1.1, 0.55 + 0.25 * Math.sin(g.t * 3), true);
     drawShadow(wf.x / TILE, wf.y / TILE, 1.0, 0.5);
     drawThick("wolf", [wf.x / TILE, tileHAt(wf.x / TILE, wf.y / TILE) + Math.abs(Math.sin(phW)) * 0.06, wf.y / TILE], 1.15 * SPRITE_ASP.wolf * stretch, 1.15, 1, Math.sin(phW) * 0.05);
   }
@@ -1905,11 +1921,13 @@ function render3D(cv, g, dt, nowSec){
     if (!fogAt(q.x, q.y)) continue;
     const bob = q.kind === "weide" ? 0 : Math.sin(g.t * 1.7 + i * 1.3) * 0.06;
     const hgt = q.kind === "weide" ? 2.4 : q.kind === "barrow" ? 1.4 : q.kind === "troll" ? 2.6 : q.kind === "ork" ? 1.7 : q.kind === "gollum" ? 1.45 : q.kind === "spinne" ? 1.15 : q.kind === "steinwaechter" ? 2.7 : q.kind === "tiefenw" ? 1.5 : q.kind === "schattenwurm" ? 1.9 : q.kind === "wolfsrudel" ? 1.5 : q.kind === "eber" ? 1.15 : 2.0;
+    drawFlatPass("kring", [q.x, tileHAt(q.x, q.y) + 0.045, q.y], hgt * 0.62, hgt * 0.62, 0.55 + 0.25 * Math.sin(g.t * 3 + i), true);
     drawShadow(q.x, q.y, hgt * 0.5, 0.4);
     drawThick(q.kind, [q.x, tileHAt(q.x, q.y) + hgt / 2 + bob, q.y], q.kind === "spinne" ? 1.5 : q.kind === "tiefenw" ? 1.9 : q.kind === "eber" ? 1.55 : hgt * 0.75, hgt, 1, 0);
   }
   /* V20: Haendler in Archet (steht am Marktstand) */
   if (fogAt(MERCHANT.x, MERCHANT.y)){
+    drawFlatPass("kring", [MERCHANT.x, tileHAt(MERCHANT.x, MERCHANT.y) + 0.045, MERCHANT.y], 0.9, 0.9, 0.55 + 0.25 * Math.sin(g.t * 3), true);
     drawShadow(MERCHANT.x, MERCHANT.y, 0.55, 0.4);
     drawThick("haendler", [MERCHANT.x, tileHAt(MERCHANT.x, MERCHANT.y) + 0.7, MERCHANT.y], 0.8, 1.4, 1, Math.sin(g.t * 1.6) * 0.02);
   }
